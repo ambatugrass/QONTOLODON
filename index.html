@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QONTOLODON — Private Exotic &amp; Hypercar Showroom</title>
+  <meta name="description" content="QONTOLODON is a private showroom curating rare exotic supercars, grand tourers, and modern hypercars from 1990 to 2026." />
+
+  <!-- Typography: Syncopate (Display) & Manrope (Body / UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #0a0a0b;
+      --bg-base: #0e0e10;
+      --bg-surface: #131316;
+      --bg-elevated: #19191d;
+      --bg-hover: #1f1f24;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-mid: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text-primary: #ececef;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #b89b6a;
+      --accent-soft: rgba(184, 155, 106, 0.16);
+      --accent-glow: rgba(184, 155, 106, 0.42);
+      --accent-text: #d4bc91;
+      --danger: #b85c5c;
+      --font-display: 'Syncopate', 'Eurostile', 'Arial Narrow', sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --header-h: 72px;
+      --container-max: 1440px;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg-void); color: var(--text-primary); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background-color: var(--bg-void); min-height: 100vh; overflow-x: hidden; }
+    body.no-scroll { overflow: hidden; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; background: none; border: none; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+    .site-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 100; background: rgba(10, 10, 11, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand-wordmark { font-family: var(--font-display); font-weight: 700; font-size: clamp(0.9rem, 1.5vw, 1.15rem); letter-spacing: 0.34em; text-transform: uppercase; color: var(--text-primary); white-space: nowrap; }
+    .brand-wordmark span { color: var(--accent); }
+    .site-nav { display: flex; align-items: center; gap: 2.25rem; }
+    .nav-link { position: relative; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); padding: 0.35rem 0; display: inline-flex; align-items: center; gap: 0.45rem; transition: color 0.2s ease; }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--text-primary); }
+    .nav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1.25rem; padding: 0 0.35rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-mid); color: var(--text-secondary); }
+    .nav-badge.has-items { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+    .mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--border-mid); border-radius: var(--radius-sm); color: var(--text-primary); }
+
+    .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: calc(var(--header-h) + 3rem) 1.5rem 4rem; overflow: hidden; background: radial-gradient(ellipse 68% 52% at 50% 42%, rgba(255,255,255,0.055) 0%, rgba(20,20,24,0.3) 48%, rgba(10,10,11,0) 78%), linear-gradient(180deg, #0c0c0e 0%, #0a0a0b 100%); border-bottom: 1px solid var(--border-subtle); }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px); background-size: 120px 120px; mask-image: radial-gradient(circle at 50% 48%, black 15%, transparent 72%); -webkit-mask-image: radial-gradient(circle at 50% 48%, black 15%, transparent 72%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; opacity: 0.045; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .hero-content { position: relative; z-index: 2; max-width: 960px; animation: heroReveal 1.1s var(--ease-out) both; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 2rem; }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ""; width: 32px; height: 1px; background: var(--accent); opacity: 0.6; }
+    .hero-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 6.4vw, 5.1rem); letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.12; color: var(--text-primary); text-transform: uppercase; margin-bottom: 1.75rem; }
+    .hero-line { font-size: clamp(0.98rem, 1.6vw, 1.2rem); font-weight: 300; letter-spacing: 0.08em; color: var(--text-secondary); max-width: 560px; margin: 0 auto 3rem; }
+    .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem 3rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+    .hero-meta strong { color: var(--text-primary); font-weight: 500; }
+    .scroll-cue { position: absolute; bottom: 2.25rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s ease; }
+    .scroll-cue:hover { color: var(--accent-text); }
+    .scroll-cue-line { width: 1px; height: 36px; background: linear-gradient(180deg, var(--accent) 0%, transparent 100%); }
+    @keyframes heroReveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section { padding: clamp(4rem, 7vw, 6.5rem) 0; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); }
+    .section-kicker { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.6rem; }
+    .section-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35rem, 2.6vw, 2.1rem); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-primary); }
+    .indicative-note { font-size: 0.76rem; color: var(--text-muted); letter-spacing: 0.03em; }
+
+    .filter-panel { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 2rem; }
+    .filter-grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr) 1.1fr; gap: 0.85rem; align-items: end; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-icon { position: absolute; left: 0.85rem; width: 15px; height: 15px; color: var(--text-muted); pointer-events: none; }
+    .control { width: 100%; height: 42px; padding: 0 0.85rem; background: var(--bg-base); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); font-size: 0.84rem; color: var(--text-primary); transition: border-color 0.2s ease; }
+    .control:hover { border-color: var(--border-strong); }
+    .control:focus { outline: none; border-color: var(--accent); }
+    .control--search { padding-left: 2.35rem; }
+    select.control { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.8rem center; padding-right: 2.2rem; }
+    select.control option { background: var(--bg-surface); color: var(--text-primary); }
+    .filter-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); }
+    .result-count strong { color: var(--text-primary); font-weight: 600; }
+    .btn-text { font-size: 0.74rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); padding: 0.25rem 0; border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
+    .btn-text:hover { border-bottom-color: var(--accent); }
+
+    .catalogue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.5rem; }
+    .car-card { position: relative; display: flex; flex-direction: column; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; transition: border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out); }
+    .car-card:hover { border-color: var(--accent-glow); box-shadow: 0 0 0 1px var(--accent-soft), 0 18px 40px -24px rgba(0, 0, 0, 0.9); }
+    .car-card--featured { grid-column: span 2; display: grid; grid-template-columns: 1.35fr 1fr; }
+    .card-media { position: relative; aspect-ratio: 16 / 10; background: #111114; overflow: hidden; cursor: pointer; }
+    .car-card--featured .card-media { aspect-ratio: auto; min-height: 310px; height: 100%; }
+    .card-media.is-loading::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(100deg, #121215 25%, #1c1c21 50%, #121215 75%); background-size: 200% 100%; animation: skeletonShimmer 1.4s infinite linear; }
+    @keyframes skeletonShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .card-media img, .card-media .car-svg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease-out); }
+    .car-card:hover .card-media img, .car-card:hover .card-media .car-svg { transform: scale(1.045); }
+    .card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,0.25) 0%, rgba(10,10,11,0) 35%, rgba(10,10,11,0.55) 100%); pointer-events: none; }
+    .card-badges { position: absolute; top: 0.85rem; left: 0.85rem; z-index: 3; display: flex; gap: 0.45rem; }
+    .pill { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.28rem 0.6rem; background: rgba(10,10,11,0.82); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); color: var(--text-secondary); backdrop-filter: blur(6px); }
+    .pill--accent { border-color: var(--accent); color: var(--accent-text); }
+    .card-quick-actions { position: absolute; top: 0.85rem; right: 0.85rem; z-index: 3; display: flex; gap: 0.4rem; }
+    .icon-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; background: rgba(10,10,11,0.78); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); color: var(--text-secondary); backdrop-filter: blur(6px); transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; }
+    .icon-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .icon-btn.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+    .card-body { flex: 1; display: flex; flex-direction: column; padding: 1.35rem 1.45rem 1.45rem; gap: 0.75rem; }
+    .car-card--featured .card-body { padding: 1.75rem 1.85rem; justify-content: space-between; border-left: 1px solid var(--border-subtle); }
+    .card-top-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+    .card-make { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-text); }
+    .card-year { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em; color: var(--text-muted); }
+    .card-title-btn { text-align: left; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.08em; line-height: 1.35; color: var(--text-primary); transition: color 0.2s ease; }
+    .car-card--featured .card-title-btn { font-size: 1.22rem; }
+    .card-title-btn:hover { color: var(--accent-text); }
+    .card-tagline { font-size: 0.84rem; font-weight: 300; color: var(--text-secondary); line-height: 1.5; }
+    .card-specs-mini { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; font-size: 0.74rem; color: var(--text-muted); padding-top: 0.4rem; }
+    .card-specs-mini span strong { color: var(--text-secondary); font-weight: 500; }
+    .card-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+    .price-block { display: flex; flex-direction: column; gap: 0.15rem; }
+    .price-label { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+    .price-value { font-family: var(--font-display); font-weight: 700; font-size: 0.94rem; letter-spacing: 0.06em; color: var(--text-primary); }
+    .card-inspect-btn { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.75rem; border: 1px solid var(--border-mid); border-radius: var(--radius-sm); transition: border-color 0.2s ease, color 0.2s ease; }
+    .card-inspect-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 4.5rem 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .empty-state h3 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .empty-state p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    .house-section { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background: linear-gradient(180deg, #0d0d0f 0%, #0a0a0b 100%); }
+    .house-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    .house-copy { font-size: clamp(1rem, 1.35vw, 1.16rem); font-weight: 300; line-height: 1.85; color: var(--text-secondary); }
+    .house-copy strong { color: var(--text-primary); font-weight: 500; }
+    .house-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); }
+    .pillar-num { font-family: var(--font-display); font-size: 0.78rem; color: var(--accent-text); letter-spacing: 0.18em; margin-bottom: 0.45rem; }
+    .pillar-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary); font-weight: 500; }
+
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .contact-info p { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.75; margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.1rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); font-size: 0.84rem; }
+    .contact-detail-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--text-secondary); }
+    .contact-detail-row span:first-child { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+    .contact-form-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: clamp(1.5rem, 3vw, 2.25rem); }
+    .config-banner { display: none; padding: 1rem 1.15rem; margin-bottom: 1.5rem; background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: var(--radius-sm); }
+    .config-banner.is-visible { display: block; }
+    .config-banner-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .config-banner-title { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-text); }
+    .config-banner-body { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; }
+    .config-banner-body strong { color: var(--text-primary); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .form-full { grid-column: 1 / -1; }
+    textarea.control { height: auto; min-height: 120px; padding: 0.75rem 0.85rem; resize: vertical; }
+    .field-error { font-size: 0.74rem; color: var(--danger); min-height: 1em; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; height: 46px; padding: 0 1.65rem; background: var(--accent); color: #0a0a0b; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border-radius: var(--radius-sm); transition: background-color 0.2s ease, transform 0.2s ease; }
+    .btn-primary:hover { background: var(--accent-text); }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 46px; padding: 0 1.35rem; background: transparent; border: 1px solid var(--border-mid); color: var(--text-primary); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border-radius: var(--radius-sm); transition: border-color 0.2s ease, color 0.2s ease; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-text); }
+    .form-confirmation { display: none; margin-top: 1.25rem; padding: 1.25rem; background: var(--bg-elevated); border-left: 2px solid var(--accent); font-size: 0.88rem; color: var(--text-primary); line-height: 1.6; }
+    .form-confirmation.is-visible { display: block; }
+    .form-confirmation small { display: block; margin-top: 0.4rem; color: var(--text-muted); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .site-footer { border-top: 1px solid var(--border-subtle); background: #080809; padding: 3rem 0; font-size: 0.78rem; color: var(--text-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .footer-disclaimer { max-width: 600px; line-height: 1.6; }
+
+    .compare-tray { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%) translateY(140%); z-index: 90; width: min(740px, calc(100% - 2rem)); background: rgba(19, 19, 22, 0.96); border: 1px solid var(--accent-glow); border-radius: var(--radius-md); padding: 0.85rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; backdrop-filter: blur(12px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); transition: transform 0.3s var(--ease-out); }
+    .compare-tray.is-visible { transform: translateX(-50%) translateY(0); }
+    .compare-tray-items { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .compare-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); font-size: 0.76rem; color: var(--text-primary); }
+    .compare-chip button { color: var(--text-muted); display: inline-flex; }
+    .compare-chip button:hover { color: var(--text-primary); }
+    .compare-tray-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .btn-compact { height: 36px; padding: 0 1rem; font-size: 0.7rem; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(5, 5, 6, 0.86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: clamp(0.75rem, 2vw, 1.75rem); opacity: 0; visibility: hidden; transition: opacity 0.25s var(--ease-out), visibility 0.25s var(--ease-out); }
+    .modal-backdrop.is-open { opacity: 1; visibility: visible; }
+    .modal-panel { position: relative; width: 100%; max-width: 1260px; max-height: calc(100vh - 2.5rem); background: var(--bg-base); border: 1px solid var(--border-mid); border-radius: var(--radius-md); overflow-y: auto; transform: translateY(14px) scale(0.99); transition: transform 0.28s var(--ease-out); }
+    .modal-backdrop.is-open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; background: rgba(14, 14, 16, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
+    .modal-topbar-title { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); }
+    .modal-close-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border-mid); border-radius: var(--radius-sm); color: var(--text-primary); transition: border-color 0.2s ease, color 0.2s ease; }
+    .modal-close-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    .detail-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; }
+    .detail-visual-col { padding: 1.75rem; border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 1.5rem; }
+    .detail-stage { position: relative; aspect-ratio: 16 / 10; background: #0d0d10; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden; }
+    .detail-stage img, .detail-stage .car-svg { width: 100%; height: 100%; object-fit: cover; }
+    .stage-tint-overlay { position: absolute; inset: 0; mix-blend-mode: color; opacity: 0; pointer-events: none; transition: background-color 0.3s ease, opacity 0.3s ease; }
+    .stage-tint-overlay.is-tinted { opacity: 0.48; }
+    .stage-caption { position: absolute; bottom: 0.85rem; left: 0.85rem; right: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; pointer-events: none; }
+    .stage-colour-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.7rem; background: rgba(10,10,11,0.85); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); font-size: 0.74rem; color: var(--text-primary); backdrop-filter: blur(6px); }
+    .stage-colour-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
+    .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .spec-box { padding: 0.9rem 1rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+    .spec-box-label { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .spec-box-val { font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
+
+    .detail-config-col { padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .detail-header-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .detail-make { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-text); }
+    .detail-title { font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.7rem); letter-spacing: 0.08em; line-height: 1.25; margin-top: 0.35rem; }
+    .detail-tagline { color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem; }
+    .config-group-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.85rem; }
+    .config-group-title strong { color: var(--text-primary); letter-spacing: 0.06em; text-transform: none; font-size: 0.82rem; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .swatch-btn { width: 36px; height: 36px; border-radius: 50%; padding: 3px; border: 1px solid var(--border-mid); transition: border-color 0.2s ease, transform 0.2s ease; }
+    .swatch-btn:hover { transform: scale(1.08); }
+    .swatch-btn.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .swatch-fill { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); }
+
+    .mods-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .mod-item { display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.85rem 1rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .mod-item:hover { border-color: var(--border-mid); }
+    .mod-item.is-checked { background: var(--bg-elevated); border-color: var(--accent); }
+    .mod-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+    .mod-info { flex: 1; }
+    .mod-name { font-size: 0.86rem; font-weight: 500; color: var(--text-primary); }
+    .mod-desc { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .mod-price { font-size: 0.82rem; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+
+    .price-calculator { margin-top: auto; padding: 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); }
+    .breakdown-list { display: flex; flex-direction: column; gap: 0.45rem; padding-bottom: 0.9rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-secondary); }
+    .breakdown-row { display: flex; justify-content: space-between; gap: 1rem; }
+    .breakdown-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.15rem; }
+    .breakdown-total-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+    .breakdown-total-price { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: 0.05em; color: var(--text-primary); }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .detail-actions .btn-primary { flex: 1; min-width: 220px; }
+
+    .compare-content { padding: 1.5rem; overflow-x: auto; }
+    .compare-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .compare-table th, .compare-table td { padding: 1rem 1.15rem; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; font-size: 0.86rem; }
+    .compare-table th { width: 180px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); background: var(--bg-surface); }
+    .compare-car-head { display: flex; flex-direction: column; gap: 0.75rem; }
+    .compare-thumb { aspect-ratio: 16 / 10; background: #111114; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden; }
+    .compare-thumb img, .compare-thumb .car-svg { width: 100%; height: 100%; object-fit: cover; }
+    .compare-car-name { font-family: var(--font-display); font-size: 0.88rem; letter-spacing: 0.08em; color: var(--text-primary); }
+
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 210; background: rgba(5, 5, 6, 0.78); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.25s var(--ease-out), visibility 0.25s var(--ease-out); }
+    .drawer-backdrop.is-open { opacity: 1; visibility: visible; }
+    .drawer-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--bg-base); border-left: 1px solid var(--border-mid); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s var(--ease-out); }
+    .drawer-backdrop.is-open .drawer-panel { transform: translateX(0); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .garage-item { display: grid; grid-template-columns: 112px 1fr; gap: 1rem; padding: 0.85rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); align-items: center; }
+    .garage-thumb { aspect-ratio: 16 / 10; background: #111114; border-radius: var(--radius-sm); overflow: hidden; }
+    .garage-thumb img, .garage-thumb .car-svg { width: 100%; height: 100%; object-fit: cover; }
+    .garage-item-title { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.07em; color: var(--text-primary); margin-bottom: 0.2rem; }
+    .garage-item-price { font-size: 0.8rem; color: var(--accent-text); margin-bottom: 0.6rem; }
+    .garage-item-actions { display: flex; gap: 0.75rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    @media (max-width: 1180px) {
+      .filter-grid { grid-template-columns: repeat(3, 1fr); }
+      .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .car-card--featured { grid-column: span 2; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .detail-visual-col { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    }
+    @media (max-width: 820px) {
+      .site-nav { position: fixed; top: var(--header-h); left: 0; right: 0; background: rgba(12,12,14,0.98); border-bottom: 1px solid var(--border-mid); flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem 1.75rem; gap: 1rem; display: none; }
+      .site-nav.is-open { display: flex; }
+      .mobile-menu-btn { display: inline-flex; }
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .catalogue-grid { grid-template-columns: 1fr; }
+      .car-card--featured { grid-column: span 1; display: flex; flex-direction: column; }
+      .car-card--featured .card-body { border-left: none; }
+      .house-grid, .contact-grid { grid-template-columns: 1fr; }
+      .house-pillars { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .compare-tray { flex-direction: column; align-items: stretch; }
+    }
+    @media (max-width: 520px) { .filter-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="QONTOLODON Home">QONTOLOD<span>O</span>N</a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a href="#collection" class="nav-link">Collection</a>
+        <button type="button" class="nav-link" id="navCompareBtn">Compare <span class="nav-badge" id="navCompareBadge">0</span></button>
+        <button type="button" class="nav-link" id="navGarageBtn">Garage <span class="nav-badge" id="navGarageBadge">0</span></button>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Private Vault &amp; Acquisition House</div>
+        <h1 class="hero-title">QONTOLODON</h1>
+        <p class="hero-line">Rare provenance, whispered behind closed doors. Fifty singular machines from 1990 to 2026.</p>
+        <div class="hero-meta">
+          <span><strong>50</strong> Curated Chassis</span>
+          <span><strong>14</strong> Iconic Marques</span>
+          <span><strong>By Private</strong> Appointment</span>
+        </div>
+      </div>
+      <a href="#collection" class="scroll-cue" aria-label="Scroll to Collection"><span>Enter Collection</span><span class="scroll-cue-line" aria-hidden="true"></span></a>
+    </section>
+
+    <section class="section" id="collection" aria-labelledby="collectionHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Private Inventory</p>
+            <h2 class="section-title" id="collectionHeading">The Collection</h2>
+          </div>
+          <p class="indicative-note">All figures are shown in USD and are indicative of current private-market allocations.</p>
+        </div>
+
+        <div class="filter-panel" role="region" aria-label="Filter and sort vehicles">
+          <div class="filter-grid">
+            <div class="field">
+              <label for="searchInput">Search</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="searchInput" class="control control--search" placeholder="Marque, model, engine..." autocomplete="off" />
+              </div>
+            </div>
+            <div class="field"><label for="makeFilter">Marque</label><select id="makeFilter" class="control"><option value="all">All Marques</option></select></div>
+            <div class="field"><label for="eraFilter">Era</label><select id="eraFilter" class="control"><option value="all">1990 – 2026</option><option value="1990s">1990 – 1999</option><option value="2000s">2000 – 2009</option><option value="2010s">2010 – 2019</option><option value="2020s">2020 – 2026</option></select></div>
+            <div class="field"><label for="bodyFilter">Body Type</label><select id="bodyFilter" class="control"><option value="all">All Silhouettes</option></select></div>
+            <div class="field"><label for="priceFilter">Price Range</label><select id="priceFilter" class="control"><option value="all">Any Valuation</option><option value="under500k">Under $500,000</option><option value="500k-1.5m">$500,000 – $1.5M</option><option value="1.5m-4m">$1.5M – $4.0M</option><option value="over4m">Over $4.0M</option></select></div>
+            <div class="field"><label for="sortSelect">Sort By</label><select id="sortSelect" class="control"><option value="featured">Curator Order</option><option value="price-desc">Price: High to Low</option><option value="price-asc">Price: Low to High</option><option value="year-desc">Year: Newest First</option><option value="year-asc">Year: Classic First</option><option value="hp-desc">Horsepower: Highest</option></select></div>
+          </div>
+          <div class="filter-meta">
+            <div class="result-count" id="resultCount" aria-live="polite">Showing <strong>50</strong> of 50 vehicles</div>
+            <button type="button" class="btn-text" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+        <div class="catalogue-grid" id="catalogueGrid"></div>
+      </div>
+    </section>
+
+    <section class="section house-section" id="house" aria-labelledby="houseHeading">
+      <div class="container">
+        <div class="house-grid">
+          <div>
+            <p class="section-kicker">The House</p>
+            <h2 class="section-title" id="houseHeading">Quietly Acquired.<br />Seldom Seen.</h2>
+          </div>
+          <div>
+            <p class="house-copy">
+              <strong>QONTOLODON</strong> operates beyond public auctions and illuminated glass boulevards. Founded for collectors who value discretion above spectacle, our subterranean vault pairs analogue legends of the 1990s with the most uncompromising hypercars engineered today. Every chassis is vetted for unbroken provenance, factory originality, and bespoke commissioning potential before it ever enters our ledger. We do not advertise availability—we arrange introductions.
+            </p>
+            <div class="house-pillars">
+              <div><div class="pillar-num">01</div><div class="pillar-label">Verified Provenance</div></div>
+              <div><div class="pillar-num">02</div><div class="pillar-label">Bespoke Commissioning</div></div>
+              <div><div class="pillar-num">03</div><div class="pillar-label">Global Enclosed Transit</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="section-kicker">Private Concierge</p>
+            <h2 class="section-title" id="contactHeading" style="margin-bottom: 1.25rem;">Request a Dossier</h2>
+            <p>To arrange a private viewing, verify allocation status, or commission a bespoke specification, submit your inquiry below. A dedicated specialist responds within four hours via encrypted correspondence.</p>
+            <div class="contact-details">
+              <div class="contact-detail-row"><span>Showroom</span><span>Geneva &middot; Monaco &middot; Tokyo</span></div>
+              <div class="contact-detail-row"><span>Access</span><span>Private Appointment Only</span></div>
+              <div class="contact-detail-row"><span>Desk</span><span>concierge@qontolodon.private</span></div>
+            </div>
+          </div>
+          <div class="contact-form-card">
+            <div class="config-banner" id="configBanner" aria-live="polite">
+              <div class="config-banner-head"><span class="config-banner-title">Attached Configuration</span><button type="button" class="btn-text" id="clearConfigBtn">Clear</button></div>
+              <div class="config-banner-body" id="configBannerBody"></div>
+            </div>
+            <form id="contactForm" novalidate>
+              <input type="hidden" id="configPayload" name="configuration" value="" />
+              <div class="form-grid">
+                <div class="field"><label for="clientName">Full Name *</label><input type="text" id="clientName" name="name" class="control" required autocomplete="name" placeholder="Julian Vance" /><span class="field-error" id="errorName"></span></div>
+                <div class="field"><label for="clientEmail">Private Email *</label><input type="email" id="clientEmail" name="email" class="control" required autocomplete="email" placeholder="j.vance@domain.com" /><span class="field-error" id="errorEmail"></span></div>
+                <div class="field form-full"><label for="clientPhone">Telephone (Optional)</label><input type="tel" id="clientPhone" name="phone" class="control" autocomplete="tel" placeholder="+41 22 000 00 00" /></div>
+                <div class="field form-full"><label for="clientMessage">Inquiry &amp; Commissioning Notes *</label><textarea id="clientMessage" name="message" class="control" required placeholder="Specify preferred viewing location, delivery market, or bespoke requests..."></textarea><span class="field-error" id="errorMessage"></span></div>
+                <div class="form-full"><button type="submit" class="btn-primary">Submit Private Inquiry</button></div>
+              </div>
+            </form>
+            <div class="form-confirmation" id="formConfirmation" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><div class="brand-wordmark" style="font-size: 0.85rem; margin-bottom: 0.45rem;">QONTOLOD<span>O</span>N</div><div>&copy; 2026 QONTOLODON Private Vault. All rights reserved.</div></div>
+      <p class="footer-disclaimer">All vehicle valuations, option prices, and performance figures presented on this site are indicative estimates in USD and subject to final provenance inspection, market allocation, and regional homologation.</p>
+    </div>
+  </footer>
+
+  <div class="compare-tray" id="compareTray" role="region" aria-label="Selected vehicles for comparison">
+    <div class="compare-tray-items" id="compareTrayItems"></div>
+    <div class="compare-tray-actions">
+      <button type="button" class="btn-text" id="clearCompareBtn">Clear</button>
+      <button type="button" class="btn-primary btn-compact" id="openCompareModalBtn">Compare</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalHeading" hidden>
+    <div class="modal-panel" tabindex="-1">
+      <div class="modal-topbar">
+        <span class="modal-topbar-title" id="detailModalTopTitle">Specification &amp; Commissioning</span>
+        <button type="button" class="modal-close-btn" data-close-modal="detailModal" aria-label="Close vehicle details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="detail-layout" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalHeading" hidden>
+    <div class="modal-panel" tabindex="-1">
+      <div class="modal-topbar">
+        <span class="modal-topbar-title" id="compareModalHeading">Side-by-Side Comparison</span>
+        <button type="button" class="modal-close-btn" data-close-modal="compareModal" aria-label="Close comparison"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="compare-content" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="garageDrawer" role="dialog" aria-modal="true" aria-labelledby="garageDrawerHeading" hidden>
+    <div class="drawer-panel" tabindex="-1">
+      <div class="modal-topbar">
+        <span class="modal-topbar-title" id="garageDrawerHeading">Private Garage</span>
+        <button type="button" class="modal-close-btn" data-close-modal="garageDrawer" aria-label="Close Garage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="drawer-body" id="garageDrawerBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const CATALOGUE = [
+        { id: 'ferrari-f40-1990', make: 'Ferrari', model: 'F40', year: 1990, bodyType: 'Classic 90s Supercar', engine: '2.9L Twin-Turbo V8', horsepower: 471, zeroToHundred: '4.1 s', topSpeed: '324 km/h', basePrice: 3150000, tagline: 'Unfiltered Kevlar violence—the final signature of Enzo Ferrari.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/F40_Ferrari_20090509.jpg/960px-F40_Ferrari_20090509.jpg', colours: [{ name: 'Rosso Corsa', hex: '#b81d18' }, { name: 'Nero Stellato', hex: '#1c1d21' }, { name: 'Giallo Modena', hex: '#d4a61e' }, { name: 'Argento Nürburgring', hex: '#9ca3ad' }], modifications: [{ id: 'lm-exhaust', name: 'Tubi Style LM Exhaust', description: 'Inconel free-flow exhaust preserving period acoustics.', price: 24000 }, { id: 'classiche', name: 'Ferrari Classiche Red Book', description: 'Full Maranello factory authentication dossier.', price: 18500 }, { id: 'kevlar-seats', name: 'Period LM Carbon-Kevlar Seats', description: 'Refinished Nomex fabric with 4-point harness mounts.', price: 32000 }, { id: 'luggage', name: 'Schedoni Fitted Luggage Set', description: 'Original-spec 3-piece Connolly leather luggage.', price: 16000 }] },
+        { id: 'jaguar-xj220-1992', make: 'Jaguar', model: 'XJ220', year: 1992, bodyType: 'Classic 90s Supercar', engine: '3.5L Twin-Turbo V6', horsepower: 542, zeroToHundred: '3.6 s', topSpeed: '341 km/h', basePrice: 685000, tagline: 'British wind-tunnel sculpture that briefly ruled the speed ledger.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jaguar_XJ220_-_Flickr_-_exfordy_%281%29.jpg/960px-Jaguar_XJ220_-_Flickr_-_exfordy_%281%29.jpg', colours: [{ name: 'Spa Silver', hex: '#a5abb3' }, { name: 'Le Mans Blue', hex: '#1d3252' }, { name: 'Silverstone Green', hex: '#1f3b2e' }, { name: 'Anthracite', hex: '#2f3237' }], modifications: [{ id: 'don-law-brakes', name: 'Don Law AP Racing Brake Upgrade', description: 'Modern 6-piston calipers with floating discs.', price: 28000 }, { id: 'fuel-cell', name: 'New Kevlar Fuel Cell Replacement', description: 'Freshly certified bladder cell with braided lines.', price: 34000 }, { id: 'titanium-exhaust', name: 'Bespoke Titanium Exhaust', description: 'Weight-saving twin-exit system with deeper resonance.', price: 19500 }] },
+        { id: 'bugatti-eb110-1993', make: 'Bugatti', model: 'EB110 Super Sport', year: 1993, bodyType: 'Classic 90s Supercar', engine: '3.5L Quad-Turbo V12', horsepower: 603, zeroToHundred: '3.2 s', topSpeed: '355 km/h', basePrice: 3450000, tagline: 'Four turbochargers and carbon monocoque ambition ahead of its decade.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Bugatti_EB110_SS_front-left_2015_Shanghai_Auto_Museum.jpg/960px-Bugatti_EB110_SS_front-left_2015_Shanghai_Auto_Museum.jpg', colours: [{ name: 'Bugatti Blu', hex: '#28559a' }, { name: 'Grigio Chiaro', hex: '#b0b5bc' }, { name: 'Nero Campogalliano', hex: '#18191d' }, { name: 'Bianco Perla', hex: '#dcdcd8' }], modifications: [{ id: 'bbs-mag', name: 'Period BBS Magnesium Wheels', description: 'Restored center-lock forged magnesium set.', price: 42000 }, { id: 'carbon-engine', name: 'Exposed Carbon Engine Bay Kit', description: 'Factory-spec carbon intake plenums and shrouds.', price: 38000 }, { id: 'telemetry', name: 'Archival Provenance Dossier', description: 'Campogalliano build sheets and factory correspondence.', price: 14000 }] },
+        { id: 'porsche-964-turbo-1993', make: 'Porsche', model: '911 Turbo 3.6 (964)', year: 1993, bodyType: 'Classic 90s Supercar', engine: '3.6L Turbo Flat-6', horsepower: 355, zeroToHundred: '4.5 s', topSpeed: '280 km/h', basePrice: 445000, tagline: 'Air-cooled menace wrapped in unmistakable wide-hipped steel.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Porsche_964_Turbo_3.6_%2829362229055%29.jpg/960px-Porsche_964_Turbo_3.6_%2829362229055%29.jpg', colours: [{ name: 'Black Metallic', hex: '#191a1d' }, { name: 'Slate Grey Metallic', hex: '#4a4e54' }, { name: 'Midnight Blue', hex: '#1a2438' }, { name: 'Guards Red', hex: '#b62420' }], modifications: [{ id: 'speedline', name: 'Refurbished 18" Speedline Wheels', description: 'Three-piece forged wheels with polished lips.', price: 18000 }, { id: 'ohlins', name: 'Öhlins Road & Track Coilovers', description: 'Reversible suspension tuned for fast-road composure.', price: 11500 }, { id: 'pccm', name: 'Porsche Classic Communication', description: 'Period-correct head unit with discrete navigation.', price: 4200 }] },
+        { id: 'mclaren-f1-1994', make: 'McLaren', model: 'F1', year: 1994, bodyType: 'Classic 90s Supercar', engine: '6.1L Naturally Aspirated V12', horsepower: 618, zeroToHundred: '3.2 s', topSpeed: '386 km/h', basePrice: 20500000, tagline: 'Gold-lined engine bay, central throne, eternal benchmark.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg/960px-1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg', colours: [{ name: 'Magnesium Silver', hex: '#9ea4ac' }, { name: 'Carbon Black', hex: '#17181b' }, { name: 'XP Green', hex: '#1b3629' }, { name: 'Papaya Spark', hex: '#d46a1c' }], modifications: [{ id: 'hdf-kit', name: 'MSO High Downforce Package', description: 'Factory-engineered front splitter and rear wing.', price: 650000 }, { id: 'facom-tools', name: 'Complete Titanium Facom Tool Roll', description: 'Original numbered gold-anodised tool chest.', price: 120000 }, { id: 'mso-service', name: 'Woking Factory Major Certification', description: 'Full mechanical refresh at McLaren Special Operations.', price: 185000 }] },
+        { id: 'lamborghini-diablo-1994', make: 'Lamborghini', model: 'Diablo VT', year: 1994, bodyType: 'Classic 90s Supercar', engine: '5.7L Naturally Aspirated V12', horsepower: 485, zeroToHundred: '4.1 s', topSpeed: '325 km/h', basePrice: 410000, tagline: 'Scissor doors and a gated twelve-cylinder crescendo.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Lamborghini_Diablo_VT_%281994%29_%2852256736027%29.jpg/960px-Lamborghini_Diablo_VT_%281994%29_%2852256736027%29.jpg', colours: [{ name: 'Nero Pegaso', hex: '#1a1a1e' }, { name: 'Giallo Fly', hex: '#d4ab22' }, { name: 'Blu Scuro', hex: '#1c2a44' }, { name: 'Argento Luna', hex: '#a6acb5' }], modifications: [{ id: 'sv-wing', name: 'Carbon SV Rear Wing', description: 'Factory-profile adjustable carbon rear spoiler.', price: 14500 }, { id: 'larini-exhaust', name: 'Larini Club Sport Exhaust', description: 'Polished stainless V12 acoustic system.', price: 12000 }, { id: 'polo-storico', name: 'Polo Storico Certification', description: 'Sant’Agata archival verification and certificate.', price: 19000 }] },
+        { id: 'ferrari-f50-1995', make: 'Ferrari', model: 'F50', year: 1995, bodyType: 'Roadster', engine: '4.7L Formula 1 Derived V12', horsepower: 513, zeroToHundred: '3.8 s', topSpeed: '325 km/h', basePrice: 5400000, tagline: 'A bolted-in Formula 1 V12 beneath an open midnight sky.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Ferrari_F50_-_Flickr_-_exfordy_%281%29.jpg/960px-Ferrari_F50_-_Flickr_-_exfordy_%281%29.jpg', colours: [{ name: 'Rosso Corsa', hex: '#b61f1a' }, { name: 'Nero Daytona', hex: '#1a1b1f' }, { name: 'Giallo Modena', hex: '#d1a31d' }, { name: 'Argento Nürburgring', hex: '#9ea5af' }], modifications: [{ id: 'flight-case', name: 'Factory Hardtop Flight Case', description: 'Original rolling aluminium crate for the targa roof.', price: 48000 }, { id: 'tubi-v12', name: 'Tubi Style F1 Spec Exhaust', description: 'Unlocks the full 8,500 rpm soprano howl.', price: 28000 }, { id: 'classiche-f50', name: 'Ferrari Classiche Certification', description: 'Matching-numbers Maranello authentication.', price: 22000 }] },
+        { id: 'ferrari-550-1997', make: 'Ferrari', model: '550 Maranello', year: 1997, bodyType: 'Front-Engine GT', engine: '5.5L Naturally Aspirated V12', horsepower: 478, zeroToHundred: '4.4 s', topSpeed: '320 km/h', basePrice: 265000, tagline: 'Pininfarina restraint paired with a six-speed open gate.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Ferrari_550_Maranello_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg/960px-Ferrari_550_Maranello_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg', colours: [{ name: 'Grigio Titanio', hex: '#7f848c' }, { name: 'Blu Tour de France', hex: '#1e355e' }, { name: 'Nero Daytona', hex: '#1b1c20' }, { name: 'Verde Zeltweg', hex: '#1e3729' }], modifications: [{ id: 'fiorano-pack', name: 'Fiorano Handling Package', description: 'Stiffer springs, revised steering rack, and brake pads.', price: 19500 }, { id: 'modular-wheels', name: '19" Barchetta Split-Rim Wheels', description: 'Factory two-piece magnesium-alloy wheels.', price: 16500 }, { id: 'daytona-seats', name: 'Cuoio Daytona Carbon Seats', description: 'Factory quilted leather over carbon shells.', price: 22000 }] },
+        { id: 'ferrari-enzo-2003', make: 'Ferrari', model: 'Enzo', year: 2003, bodyType: 'Hypercar', engine: '6.0L Naturally Aspirated V12', horsepower: 651, zeroToHundred: '3.1 s', topSpeed: '355 km/h', basePrice: 4450000, tagline: 'F1 aerodynamics sculpted into carbon fibre for four hundred chosen.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Orange_Enzo_Ferrari_%287191948164%29.jpg/960px-Orange_Enzo_Ferrari_%287191948164%29.jpg', colours: [{ name: 'Rosso Scuderia', hex: '#c2231c' }, { name: 'Nero', hex: '#16171a' }, { name: 'Grigio Titanio', hex: '#7c828a' }, { name: 'Bianco Avus', hex: '#deded9' }], modifications: [{ id: 'fxx-exhaust', name: 'Inconel FXX-Spec Exhaust', description: 'Ultra-thin wall exhaust with heat shielding.', price: 45000 }, { id: 'carbon-sills', name: 'Exposed Carbon Sill & Diffuser Pack', description: 'Satin-clear architectural carbon weave.', price: 36000 }, { id: 'tailored-seat', name: 'Custom-Moulded Nomex Bucket', description: 'Tailored to driver ergonomics with Cuoio trim.', price: 29000 }] },
+        { id: 'porsche-carrera-gt-2004', make: 'Porsche', model: 'Carrera GT', year: 2004, bodyType: 'Roadster', engine: '5.7L Naturally Aspirated V10', horsepower: 603, zeroToHundred: '3.5 s', topSpeed: '330 km/h', basePrice: 1650000, tagline: 'Beechwood shift knob, ceramic clutch, and a Le Mans V10.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Porsche_Carrera_GT_-_Goodwood_Breakfast_Club_%28July_2008%29.jpg/960px-Porsche_Carrera_GT_-_Goodwood_Breakfast_Club_%28July_2008%29.jpg', colours: [{ name: 'GT Silver Metallic', hex: '#9ca2aa' }, { name: 'Basalt Black', hex: '#191a1e' }, { name: 'Seal Grey', hex: '#545961' }, { name: 'Fayence Yellow', hex: '#c9a124' }], modifications: [{ id: 'titanium-straight', name: 'JCR Inconel Race Pipe', description: 'Transforms the V10 into a 1990s F1 shriek.', price: 24000 }, { id: 'michelin-cup2', name: 'Bespoke N-Spec Cup 2 Tyres', description: 'Latest Porsche-developed compound for Carrera GT.', price: 8500 }, { id: 'carbon-luggage', name: '5-Piece Ascot Brown Luggage', description: 'Factory-fitted cabin and front trunk leather set.', price: 32000 }] },
+        { id: 'maserati-mc12-2004', make: 'Maserati', model: 'MC12', year: 2004, bodyType: 'Hypercar', engine: '6.0L Naturally Aspirated V12', horsepower: 621, zeroToHundred: '3.8 s', topSpeed: '330 km/h', basePrice: 4850000, tagline: 'Fifty homologation specials built purely to conquer GT1.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Maserati_MC12_front_20080712.jpg/960px-Maserati_MC12_front_20080712.jpg', colours: [{ name: 'Bianco Fuji & Blu Victory', hex: '#d8dbe0' }, { name: 'Blu Victory Metallic', hex: '#1b386b' }, { name: 'Nero Carbonio', hex: '#191b1f' }, { name: 'Grigio Alfieri', hex: '#5a6069' }], modifications: [{ id: 'corsa-aero', name: 'Exposed Carbon Rear Wing Element', description: 'GT1-inspired high-efficiency wing profile.', price: 54000 }, { id: 'nose-lift', name: 'Factory Hydraulic Nose Lift Calibration', description: 'Updated dual-stage front axle clearance system.', price: 22000 }, { id: 'modena-dossier', name: 'Maserati Classiche Certificate', description: 'Complete Modena build and provenance ledger.', price: 18000 }] },
+        { id: 'mercedes-slr-2005', make: 'Mercedes-Benz', model: 'SLR McLaren', year: 2005, bodyType: 'Front-Engine GT', engine: '5.4L Supercharged V8', horsepower: 617, zeroToHundred: '3.8 s', topSpeed: '334 km/h', basePrice: 425000, tagline: 'Side-exit thunder forged between Affalterbach and Woking.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Mercedes-Benz_SLR_McLaren_%288615973055%29.jpg/960px-Mercedes-Benz_SLR_McLaren_%288615973055%29.jpg', colours: [{ name: 'Crystal Laurite Silver', hex: '#9ea5ae' }, { name: 'Crystal Galaxite Black', hex: '#18191c' }, { name: 'Crystal Antimony Grey', hex: '#52565e' }, { name: 'Crystal Covelline Blue', hex: '#1d2d44' }], modifications: [{ id: '722-wheels', name: '19" 722 Edition Forged Wheels', description: 'Palladium-finished lightweight split-spoke rims.', price: 24000 }, { id: 'mso-steering', name: 'MSO Carbon-Alcantara Steering Wheel', description: 'Upgraded paddle response and sculpted grip.', price: 14500 }, { id: 'carbon-splitter', name: '722 Carbon Front Splitter', description: 'High-speed front axle downforce enhancement.', price: 19000 }] },
+        { id: 'pagani-zonda-f-2006', make: 'Pagani', model: 'Zonda F', year: 2006, bodyType: 'Hypercar', engine: '7.3L AMG Naturally Aspirated V12', horsepower: 594, zeroToHundred: '3.6 s', topSpeed: '345 km/h', basePrice: 9800000, tagline: 'Watchmaker titanium and an AMG twelve-cylinder symphony.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Pagani_Zonda_F_Clubsport_Roadster_%282%29.jpg/960px-Pagani_Zonda_F_Clubsport_Roadster_%282%29.jpg', colours: [{ name: 'Exposed Carbon Gloss', hex: '#25262a' }, { name: 'Grigio Silverstone', hex: '#888e96' }, { name: 'Rosso Dubai', hex: '#8f1e1e' }, { name: 'Bianco Benny', hex: '#dcdcd7' }], modifications: [{ id: 'clubsport-spec', name: 'Clubsport 650 HP Calibration', description: 'Factory San Cesario engine and exhaust upgrade.', price: 240000 }, { id: 'inconel-quad', name: 'Ceramic-Coated Inconel Quad Exhaust', description: 'Signature Pagani high-pitched acoustic manifold.', price: 85000 }, { id: 'nardi-wheel', name: 'Machined Billet & Carbon Steering Wheel', description: 'Hand-finished aluminium hub with bespoke leather.', price: 26000 }] },
+        { id: 'lamborghini-murcielago-2007', make: 'Lamborghini', model: 'Murciélago LP 640', year: 2007, bodyType: 'Mid-Engine Coupe', engine: '6.5L Naturally Aspirated V12', horsepower: 631, zeroToHundred: '3.4 s', topSpeed: '340 km/h', basePrice: 520000, tagline: 'Bat-wing intakes and the last pure Bizzarrini V12.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Lamborghini_Murci%C3%A9lago_LP-640_-_Flickr_-_Alexandre_Pr%C3%A9vot_%2840%29.jpg/960px-Lamborghini_Murci%C3%A9lago_LP-640_-_Flickr_-_Alexandre_Pr%C3%A9vot_%2840%29.jpg', colours: [{ name: 'Grigio Telesto', hex: '#5f646b' }, { name: 'Nero Aldebaran', hex: '#17181b' }, { name: 'Bianco Isis', hex: '#deded9' }, { name: 'Arancio Atlas', hex: '#cf5817' }], modifications: [{ id: 'sv-carbon-wing', name: 'SV High-Mount Carbon Rear Wing', description: 'Aerodynamic rear deck upgrade in gloss carbon.', price: 22000 }, { id: 'glass-bonnet', name: 'Transparent Polycarbonate Engine Bonnet', description: 'Factory louvered glass deck showcasing the V12.', price: 18500 }, { id: 'ipe-exhaust', name: 'Valved Innotech F1 Exhaust', description: 'Switchable acoustic valve for midnight arrivals.', price: 15000 }] },
+        { id: 'koenigsegg-ccx-2007', make: 'Koenigsegg', model: 'CCX', year: 2007, bodyType: 'Hypercar', engine: '4.7L Twin-Supercharged V8', horsepower: 806, zeroToHundred: '3.2 s', topSpeed: '395 km/h', basePrice: 2450000, tagline: 'Ängelholm’s dihedral-door disruptor forged for 400 km/h.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Koenigsegg_CCX_front.jpg/960px-Koenigsegg_CCX_front.jpg', colours: [{ name: 'Clear Carbon', hex: '#232428' }, { name: 'Metallic Silver', hex: '#9ca3ad' }, { name: 'Jet Black', hex: '#141518' }, { name: 'Nordic Blue', hex: '#1f3654' }], modifications: [{ id: 'top-gear-wing', name: 'Factory Carbon Rear Aero Wing', description: 'High-speed stability wing developed in Sweden.', price: 42000 }, { id: 'carbon-wheels', name: 'Aircore Hollow Carbon Wheels', description: 'Ultra-low unsprung mass factory upgrade.', price: 78000 }, { id: 'ceramic-brakes', name: 'Carbon-Ceramic Braking System', description: '8-piston front calipers with 380 mm rotors.', price: 36000 }] },
+        { id: 'ferrari-458-2011', make: 'Ferrari', model: '458 Italia', year: 2011, bodyType: 'Mid-Engine Coupe', engine: '4.5L Naturally Aspirated V8', horsepower: 562, zeroToHundred: '3.4 s', topSpeed: '325 km/h', basePrice: 275000, tagline: 'Nine thousand revolutions of Pininfarina perfection.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2011_Ferrari_458_Italia_DCT_S-A_4.5_Front.jpg/960px-2011_Ferrari_458_Italia_DCT_S-A_4.5_Front.jpg', colours: [{ name: 'Grigio Silverstone', hex: '#54585f' }, { name: 'Rosso Corsa', hex: '#b61f1a' }, { name: 'Nero Daytona', hex: '#191a1e' }, { name: 'Bianco Avus', hex: '#dfdfda' }], modifications: [{ id: 'carbon-racing-seats', name: 'Goldrake Carbon Racing Seats', description: 'Lightweight Alcantara and leather shells.', price: 14500 }, { id: 'novitec-inconel', name: 'Novitec Inconel Exhaust & Headers', description: 'F1-pitched naturally aspirated acoustic system.', price: 19500 }, { id: 'forged-rims', name: '20" Forged Diamond-Finish Wheels', description: 'Factory forged lightweight five-spoke set.', price: 9800 }] },
+        { id: 'bugatti-veyron-ss-2011', make: 'Bugatti', model: 'Veyron 16.4 Super Sport', year: 2011, bodyType: 'Hypercar', engine: '8.0L Quad-Turbo W16', horsepower: 1184, zeroToHundred: '2.5 s', topSpeed: '431 km/h', basePrice: 3650000, tagline: 'Sixteen cylinders that rewrote the laws of velocity.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_%281%29%2C_5._April_2012%2C_D%C3%BCsseldorf.jpg/960px-Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_%281%29%2C_5._April_2012%2C_D%C3%BCsseldorf.jpg', colours: [{ name: 'Exposed Black Carbon', hex: '#1f2024' }, { name: 'Nocturne Black & Silver', hex: '#3e4249' }, { name: 'French Racing Blue', hex: '#23528f' }, { name: 'Glacier White', hex: '#dcddd8' }], modifications: [{ id: 'speed-key-pack', name: 'Vmax Second Key & Telemetry', description: 'Unlocks full aerodynamic top-speed mode.', price: 45000 }, { id: 'molsheim-service', name: 'Molsheim Full Fluid & Tyre Service', description: 'Fresh Michelin PAX set and factory certification.', price: 95000 }, { id: 'carbon-interior', name: 'Satin Carbon & Beluga Leather Trim', description: 'Bespoke Molsheim cabin refinishing.', price: 68000 }] },
+        { id: 'mercedes-sls-bs-2013', make: 'Mercedes-Benz', model: 'SLS AMG Black Series', year: 2013, bodyType: 'Front-Engine GT', engine: '6.2L Naturally Aspirated V8', horsepower: 622, zeroToHundred: '3.6 s', topSpeed: '315 km/h', basePrice: 890000, tagline: 'Gullwing theatre armed with a howling 8,000 rpm V8.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Mercedes-Benz_SLS_AMG_Black_Series_%2815482925885%29.jpg/960px-Mercedes-Benz_SLS_AMG_Black_Series_%2815482925885%29.jpg', colours: [{ name: 'Designo Mystic White', hex: '#dbdcd7' }, { name: 'Obsidian Black', hex: '#18191c' }, { name: 'AMG Solarbeam', hex: '#d4a31e' }, { name: 'Designo Alanite Grey Magno', hex: '#5f646b' }], modifications: [{ id: 'aero-pack', name: 'AMG Carbon Aerodynamics Package', description: 'Adjustable carbon rear wing and front flics.', price: 32000 }, { id: 'titanium-exhaust-sls', name: 'Factory Titanium Exhaust System', description: '13 kg lighter with sharper overrun acoustics.', price: 18000 }, { id: 'bo-audio', name: 'Bang & Olufsen BeoSound', description: '1,000W studio-calibrated cabin acoustics.', price: 9500 }] },
+        { id: 'ferrari-laferrari-2014', make: 'Ferrari', model: 'LaFerrari', year: 2014, bodyType: 'Hypercar', engine: '6.3L V12 + HY-KERS Hybrid', horsepower: 950, zeroToHundred: '2.6 s', topSpeed: '352 km/h', basePrice: 4350000, tagline: 'Maranello’s first hybrid flagship—instant torque, eternal V12 soul.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/LaFerrari_in_Beverly_Hills_%2814563979888%29.jpg/960px-LaFerrari_in_Beverly_Hills_%2814563979888%29.jpg', colours: [{ name: 'Nero Daytona', hex: '#18191d' }, { name: 'Rosso Corsa', hex: '#b81d18' }, { name: 'Grigio Ferro', hex: '#4c5057' }, { name: 'Bianco Italia', hex: '#dcdcd7' }], modifications: [{ id: 'carbon-roof', name: 'Exposed Gloss Carbon Roof', description: 'Tailor Made visible weave canopy.', price: 75000 }, { id: 'telemetry-pack', name: 'Ferrari Telemetry & Track Cameras', description: 'Dual-lens onboard lap and data acquisition.', price: 32000 }, { id: 'hv-warranty', name: 'Extended HY-KERS Battery Assurance', description: 'Factory high-voltage pack certification.', price: 48000 }] },
+        { id: 'mclaren-p1-2014', make: 'McLaren', model: 'P1', year: 2014, bodyType: 'Hypercar', engine: '3.8L Twin-Turbo V8 Hybrid', horsepower: 903, zeroToHundred: '2.8 s', topSpeed: '350 km/h', basePrice: 2150000, tagline: 'Shrink-wrapped carbon aerodynamics born in the dark of Woking.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/McLaren_P1.jpg/960px-McLaren_P1.jpg', colours: [{ name: 'MSO Exposed Carbon', hex: '#232429' }, { name: 'Volcano Yellow', hex: '#d49d1a' }, { name: 'Supernova Silver', hex: '#9ca3ad' }, { name: 'Amethyst Black', hex: '#221f26' }], modifications: [{ id: 'gen2-battery', name: 'MSO Gen-2 Lightweight Battery Pack', description: '50 kg lighter updated high-density hybrid pack.', price: 155000 }, { id: 'gold-heatshield', name: '24k Gold Engine Bay Heat Shield', description: 'F1-homage thermal foil lining.', price: 38000 }, { id: 'stealth-pack', name: 'MSO Stealth Forged Wheels', description: 'Satin-dark forged rims with titanium bolts.', price: 24000 }] },
+        { id: 'porsche-918-2015', make: 'Porsche', model: '918 Spyder', year: 2015, bodyType: 'Roadster', engine: '4.6L V8 + Dual Electric Motors', horsepower: 887, zeroToHundred: '2.6 s', topSpeed: '345 km/h', basePrice: 1850000, tagline: 'Top-exit exhausts and surgical Weissach precision.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Porsche_918_Spyder_IAA_2013_01.jpg/960px-Porsche_918_Spyder_IAA_2013_01.jpg', colours: [{ name: 'Liquid Metal Silver', hex: '#9ea5ae' }, { name: 'Basalt Black', hex: '#1a1b1f' }, { name: 'Meteor Grey Metallic', hex: '#52575f' }, { name: 'Carrara White', hex: '#dcdcd7' }], modifications: [{ id: 'weissach-pack', name: 'Weissach Package', description: 'Magnesium wheels, exposed carbon aero, 41 kg weight drop.', price: 145000 }, { id: 'front-lift-918', name: 'Front Axle Lift System', description: 'Electro-hydraulic clearance for urban approaches.', price: 18000 }, { id: 'burmester-918', name: 'Burmester High-End Surround', description: 'Bespoke lightweight 11-speaker sound architecture.', price: 12000 }] },
+        { id: 'koenigsegg-agera-rs-2017', make: 'Koenigsegg', model: 'Agera RS', year: 2017, bodyType: 'Hypercar', engine: '5.0L Twin-Turbo V8', horsepower: 1341, zeroToHundred: '2.6 s', topSpeed: '447 km/h', basePrice: 4600000, tagline: 'A Nevada desert record holder disguised as kinetic art.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Koenigsegg_Agera_RS_%281%29.jpg/960px-Koenigsegg_Agera_RS_%281%29.jpg', colours: [{ name: 'Koenigsegg Naked Carbon', hex: '#222327' }, { name: 'Titanium Grey', hex: '#636870' }, { name: 'Imperial Red', hex: '#941e1e' }, { name: 'Arctic White', hex: '#deded9' }], modifications: [{ id: '1mw-upgrade', name: '1-Megawatt Engine Upgrade', description: '1,360 PS calibration with titanium exhaust.', price: 210000 }, { id: 'carbon-splitter-agera', name: 'Active Carbon Rear Wing & Dive Planes', description: 'Track-tuned aerodynamic balance package.', price: 95000 }, { id: 'gold-leaf', name: '24k Gold Leaf Accent Striping', description: 'Hand-laid exterior pinstripe detailing.', price: 48000 }] },
+        { id: 'pagani-huayra-bc-2017', make: 'Pagani', model: 'Huayra BC', year: 2017, bodyType: 'Hypercar', engine: '6.0L AMG Twin-Turbo V12', horsepower: 789, zeroToHundred: '2.8 s', topSpeed: '383 km/h', basePrice: 3950000, tagline: 'Carbo-Triax monocoque and four active flaps dancing on air.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pagani_Huayra_BC_at_Geneva_2016_%2825243195433%29.jpg/960px-Pagani_Huayra_BC_at_Geneva_2016_%2825243195433%29.jpg', colours: [{ name: 'Grigio Cangiante & Carbon', hex: '#686e76' }, { name: 'Blu Francia Carbon', hex: '#233b63' }, { name: 'Nero Mamba', hex: '#191a1d' }, { name: 'Bronzo Masaru', hex: '#78664e' }], modifications: [{ id: 'tempesta-pack', name: 'Pacchetto Tempesta Aero & Suspension', description: 'Revised front splitter, Öhlins dampers, titanium exhaust.', price: 185000 }, { id: 'bespoke-luggage-bc', name: '7-Piece Leather & Carbon Luggage', description: 'Hand-stitched fitted luggage stowed in side compartments.', price: 42000 }, { id: 'sonus-faber', name: 'Sonus Faber Bespoke Audio', description: 'Carbon-cone acoustic system engineered in Vicenza.', price: 34000 }] },
+        { id: 'ferrari-812-2018', make: 'Ferrari', model: '812 Superfast', year: 2018, bodyType: 'Front-Engine GT', engine: '6.5L Naturally Aspirated V12', horsepower: 789, zeroToHundred: '2.9 s', topSpeed: '340 km/h', basePrice: 415000, tagline: 'Long bonnet, relentless twelve-cylinder fury.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Ferrari_812_Superfast_IMG_0660.jpg/960px-Ferrari_812_Superfast_IMG_0660.jpg', colours: [{ name: 'Grigio Ingrid', hex: '#7a7368' }, { name: 'Nero Stellato', hex: '#191a1e' }, { name: 'Rosso 70 Anni', hex: '#a81c1a' }, { name: 'Blu Scozia', hex: '#1a2740' }], modifications: [{ id: 'carbon-driver-zone', name: 'Carbon Fibre Driver Zone + LEDs', description: 'Shift-light steering wheel and carbon paddles.', price: 12500 }, { id: 'novitec-v12', name: 'Novitec Titanium Exhaust System', description: 'Lightweight valved exhaust for pure V12 clarity.', price: 18500 }, { id: 'passenger-display', name: 'Passenger Telemetry Display', description: 'Live RPM, speed, and gear readout on dash.', price: 6800 }] },
+        { id: 'aston-db11-2018', make: 'Aston Martin', model: 'DB11 V12', year: 2018, bodyType: 'Front-Engine GT', engine: '5.2L Twin-Turbo V12', horsepower: 600, zeroToHundred: '3.9 s', topSpeed: '322 km/h', basePrice: 185000, tagline: 'Continental composure wrapped in hand-rolled aluminium.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/2018_Aston_Martin_DB11_V12_5.2_Front.jpg/960px-2018_Aston_Martin_DB11_V12_5.2_Front.jpg', colours: [{ name: 'Magnetic Silver', hex: '#636870' }, { name: 'Jet Black', hex: '#18191c' }, { name: 'Buckinghamshire Green', hex: '#1b3528' }, { name: 'Xenon Grey', hex: '#43474f' }], modifications: [{ id: 'q-carbon', name: 'Q by Aston Martin Satin Carbon Pack', description: 'Splitter, diffuser, mirror caps, and roof strakes.', price: 16500 }, { id: 'bo-beosound-db11', name: 'Bang & Olufsen BeoSound Audio', description: '1,000W acoustic lens system.', price: 9800 }, { id: 'forged-satin', name: '20" Forged Textured Black Wheels', description: 'Lightweight directional alloys with bronze calipers.', price: 7400 }] },
+        { id: 'porsche-gt2-rs-2018', make: 'Porsche', model: '911 GT2 RS', year: 2018, bodyType: 'Track Coupe', engine: '3.8L Twin-Turbo Flat-6', horsepower: 700, zeroToHundred: '2.8 s', topSpeed: '340 km/h', basePrice: 445000, tagline: 'Water-injected twin-turbo ferocity engineered for the Nordschleife.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Porsche_911_GT2_RS_%28991%29_IMG_0666.jpg/960px-Porsche_911_GT2_RS_%28991%29_IMG_0666.jpg', colours: [{ name: 'Chalk', hex: '#c8c6be' }, { name: 'GT Silver Metallic', hex: '#9ba1a8' }, { name: 'Black', hex: '#17181b' }, { name: 'British Racing Green PTS', hex: '#1d3729' }], modifications: [{ id: 'weissach-gt2', name: 'Weissach Package', description: 'Carbon roof, anti-roll bars, and magnesium wheels.', price: 42000 }, { id: 'manthey-mr', name: 'Manthey-Racing MR Performance Kit', description: 'Aero discs, coilovers, and braided brake lines.', price: 98000 }, { id: 'titanium-cage', name: 'Factory Titanium Roll Cage', description: 'Half-cage finished in satin dark grey.', price: 14000 }] },
+        { id: 'lamborghini-aventador-svj-2019', make: 'Lamborghini', model: 'Aventador SVJ', year: 2019, bodyType: 'Mid-Engine Coupe', engine: '6.5L Naturally Aspirated V12', horsepower: 759, zeroToHundred: '2.8 s', topSpeed: '350 km/h', basePrice: 785000, tagline: 'Active aero geometry slicing night air at 8,500 rpm.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Lamborghini_Aventador_SVJ_%2849675405953%29.jpg/960px-Lamborghini_Aventador_SVJ_%2849675405953%29.jpg', colours: [{ name: 'Verde Alceo Matte', hex: '#4b5944' }, { name: 'Nero Nemesis', hex: '#1b1c1f' }, { name: 'Grigio Titans', hex: '#5c6169' }, { name: 'Bianco Phanes', hex: '#d4d4cf' }], modifications: [{ id: 'leirion-wheels', name: 'Leirion Forged Center-Lock Wheels', description: 'Matte bronze center-lock forged rims.', price: 16000 }, { id: 'gintani-v12', name: 'Gintani Inconel F1 Exhaust', description: 'Iconic high-frequency V12 exhaust note.', price: 22500 }, { id: 'carbon-skin', name: 'Ad Personam Carbon Skin Interior', description: 'Woven carbon fabric trim across cockpit.', price: 14500 }] },
+        { id: 'mclaren-720s-2019', make: 'McLaren', model: '720S', year: 2019, bodyType: 'Mid-Engine Coupe', engine: '4.0L Twin-Turbo V8', horsepower: 710, zeroToHundred: '2.9 s', topSpeed: '341 km/h', basePrice: 255000, tagline: 'Teardrop glass canopy and relentless physics-defying thrust.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/2018_McLaren_720S_V8_S-A_4.0.jpg/960px-2018_McLaren_720S_V8_S-A_4.0.jpg', colours: [{ name: 'Sarigan Quartz', hex: '#7c786e' }, { name: 'Onyx Black', hex: '#18191c' }, { name: 'Blade Silver', hex: '#9ea4ad' }, { name: 'McLaren Orange', hex: '#d46218' }], modifications: [{ id: 'mso-carbon-ext', name: 'MSO Defined Carbon Exterior Pack', description: 'Hood intakes, splitter, diffuser, and B-pillars.', price: 24000 }, { id: 'gorilla-glass', name: 'Electrochromic Gorilla Glass Roof', description: 'Instant opacity switching at the touch of a button.', price: 9500 }, { id: 'sports-exhaust-720', name: 'McLaren Sports Titanium Exhaust', description: 'Sharper acoustics and reduced rear overhang mass.', price: 8200 }] },
+        { id: 'mclaren-senna-2019', make: 'McLaren', model: 'Senna', year: 2019, bodyType: 'Hypercar', engine: '4.0L Twin-Turbo V8', horsepower: 789, zeroToHundred: '2.8 s', topSpeed: '335 km/h', basePrice: 1250000, tagline: 'Eight hundred kilograms of downforce—form surrendered entirely to speed.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/McLaren_Senna_Genf_2018.jpg/960px-McLaren_Senna_Genf_2018.jpg', colours: [{ name: 'MSO Exposed Carbon', hex: '#232428' }, { name: 'Victory Grey', hex: '#636870' }, { name: 'Muriwai White', hex: '#dcdcd7' }, { name: 'Fistral Blue', hex: '#213a5e' }], modifications: [{ id: 'glass-doors', name: 'Gorilla Glass Lower Door Panels', description: 'Signature transparent carbon-framed dihedral doors.', price: 18000 }, { id: 'mso-bespoke-livery', name: 'MSO Exposed Visual Carbon Body', description: 'Full satin-clear structural carbon bodywork.', price: 280000 }, { id: 'push-to-drink', name: 'MSO Track Telemetry & Drink System', description: '3-camera telemetry with integrated hydration.', price: 14500 }] },
+        { id: 'ferrari-sf90-2021', make: 'Ferrari', model: 'SF90 Stradale', year: 2021, bodyType: 'Mid-Engine Coupe', engine: '4.0L Twin-Turbo V8 + 3 Electric Motors', horsepower: 986, zeroToHundred: '2.5 s', topSpeed: '340 km/h', basePrice: 545000, tagline: 'Silent electric departure; one thousand horsepower on command.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/2021_Ferrari_SF90_Stradale_%28cropped%29.jpg/960px-2021_Ferrari_SF90_Stradale_%28cropped%29.jpg', colours: [{ name: 'Grigio Scuro', hex: '#4c5158' }, { name: 'Rosso Imola', hex: '#8c1a1c' }, { name: 'Nero Daytona', hex: '#18191d' }, { name: 'Bianco Artico', hex: '#dbdcd8' }], modifications: [{ id: 'assetto-fiorano', name: 'Assetto Fiorano Track Package', description: 'Multimatic dampers, titanium springs, carbon door panels.', price: 58000 }, { id: 'carbon-wheels-sf90', name: '20" Carbon Fibre Wheels', description: 'Full structural carbon rims reducing rotational inertia.', price: 32000 }, { id: 'scuderia-shields', name: 'Hand-Painted Scuderia Shields', description: 'Airbrushed directly beneath clearcoat at Maranello.', price: 14500 }] },
+        { id: 'mercedes-amg-gt-bs-2021', make: 'Mercedes-AMG', model: 'GT Black Series', year: 2021, bodyType: 'Front-Engine GT', engine: '4.0L Flat-Plane Twin-Turbo V8', horsepower: 720, zeroToHundred: '3.2 s', topSpeed: '325 km/h', basePrice: 465000, tagline: 'Flat-plane crank violence beneath a twin-tier carbon wing.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Mercedes-AMG_GT_Black_Series_IMG_4212.jpg/960px-Mercedes-AMG_GT_Black_Series_IMG_4212.jpg', colours: [{ name: 'Graphite Grey Magno', hex: '#474b52' }, { name: 'Obsidian Black', hex: '#18191c' }, { name: 'AMG Magmabeam', hex: '#cf5b19' }, { name: 'High-Tech Silver', hex: '#a4aab3' }], modifications: [{ id: 'track-pack-amg', name: 'AMG Track Package', description: 'Titanium roll cage, 4-point harnesses, fire extinguisher.', price: 19500 }, { id: 'carbon-ceramic-amg', name: 'AMG Carbon-Ceramic Track Pads', description: 'Endurance-spec compound with high-temp fluid.', price: 7800 }, { id: 'burmester-high', name: 'Burmester High-End 3D Audio', description: 'Precision cabin acoustics for grand touring.', price: 6500 }] },
+        { id: 'mclaren-765lt-2021', make: 'McLaren', model: '765LT', year: 2021, bodyType: 'Mid-Engine Coupe', engine: '4.0L Twin-Turbo V8', horsepower: 755, zeroToHundred: '2.8 s', topSpeed: '330 km/h', basePrice: 445000, tagline: 'Quad titanium flames and featherweight longtail obsession.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/McLaren_765LT_IMG_4194.jpg/960px-McLaren_765lt_IMG_4194.jpg', colours: [{ name: 'Nardo Orange', hex: '#cf5e1b' }, { name: 'MSO Chicane Grey', hex: '#5f646c' }, { name: 'Onyx Black', hex: '#17181b' }, { name: 'Smoked White', hex: '#d4d5d0' }], modifications: [{ id: 'roof-scoop', name: 'MSO Carbon Fibre Roof Scoop', description: 'Functional overhead intake feeding the twin-turbo V8.', price: 36000 }, { id: 'senna-seats', name: 'Ultra-Lightweight Senna Carbon Seats', description: 'Double-skin carbon shells saving 18 kg.', price: 14500 }, { id: 'louvres', name: 'MSO Carbon Front Fender Louvres', description: 'Reduces wheel-arch pressure for front-end grip.', price: 12800 }] },
+        { id: 'bugatti-chiron-ss-2022', make: 'Bugatti', model: 'Chiron Super Sport', year: 2022, bodyType: 'Hypercar', engine: '8.0L Quad-Turbo W16', horsepower: 1578, zeroToHundred: '2.4 s', topSpeed: '440 km/h', basePrice: 4250000, tagline: 'Longtail poise engineered to cruise effortlessly past 400 km/h.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Bugatti_Chiron_1.jpg/960px-Bugatti_Chiron_1.jpg', colours: [{ name: 'Nocturne Black', hex: '#191a1d' }, { name: 'Silberpfeil Metallic', hex: '#9ea5ae' }, { name: 'Atlantic Blue Carbon', hex: '#1e3558' }, { name: 'Quartz White', hex: '#dcdcd7' }], modifications: [{ id: 'sky-view', name: 'Sky View Glass Roof Panels', description: 'Twin laminated UV-filtered overhead glass panels.', price: 62000 }, { id: 'sur-mesure', name: 'Sur Mesure Exposed Carbon Body', description: 'Hand-aligned herringbone weave across all panels.', price: 340000 }, { id: 'magnesium-ss', name: 'Diamond-Cut Magnesium Wheels', description: 'Super Sport 5-Y spoke forged magnesium set.', price: 54000 }] },
+        { id: 'aston-valkyrie-2022', make: 'Aston Martin', model: 'Valkyrie', year: 2022, bodyType: 'Hypercar', engine: '6.5L Cosworth V12 Hybrid', horsepower: 1139, zeroToHundred: '2.5 s', topSpeed: '355 km/h', basePrice: 3650000, tagline: 'Adrian Newey’s Venturi tunnels and an 11,100 rpm Cosworth V12.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Aston_Martin_Valkyrie_at_the_2019_Geneva_Motor_Show.jpg/960px-Aston_Martin_Valkyrie_at_the_2019_Geneva_Motor_Show.jpg', colours: [{ name: 'Aston Martin Racing Green', hex: '#18372c' }, { name: 'Exposed Satin Carbon', hex: '#232428' }, { name: 'Liquid Silver', hex: '#9ea5ae' }, { name: 'Satin Xenon Grey', hex: '#484d54' }], modifications: [{ id: 'full-carbon-roof', name: 'Exposed Gloss Carbon Roof & Tunnels', description: 'Uncovered structural carbon bodywork.', price: 145000 }, { id: 'magnesium-valk', name: 'Honeycomb Magnesium Wheels', description: 'Center-lock aero-shrouded track wheels.', price: 72000 }, { id: 'silver-wings', name: 'Lace-Thin Chemical-Etched Silver Badge', description: '40-micron solid sterling silver nose emblem.', price: 18500 }] },
+        { id: 'lamborghini-huracan-sto-2022', make: 'Lamborghini', model: 'Huracán STO', year: 2022, bodyType: 'Mid-Engine Coupe', engine: '5.2L Naturally Aspirated V10', horsepower: 631, zeroToHundred: '3.0 s', topSpeed: '310 km/h', basePrice: 385000, tagline: 'Super Trofeo race hardware granted midnight road plates.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Lamborghini_Hurac%C3%A1n_STO_IMG_4188.jpg/960px-Lamborghini_Hurac%C3%A1n_STO_IMG_4188.jpg', colours: [{ name: 'Grigio Titans Matte', hex: '#54585f' }, { name: 'Nero Noctis', hex: '#191a1d' }, { name: 'Blu Laufey', hex: '#2d5c88' }, { name: 'Verde Citrea', hex: '#5a782c' }], modifications: [{ id: 'cofango-carbon', name: 'Exposed Carbon Cofango & Shark Fin', description: 'Single-piece front clamshell in matte carbon.', price: 26000 }, { id: 'ccm-r-brakes', name: 'Brembo CCM-R Carbon-Ceramic Upgrade', description: 'F1-derived thermal conductivity rotors.', price: 16500 }, { id: 'hekk-magnesium', name: '20" Hek Forged Magnesium Wheels', description: 'Matte black center-lock magnesium rims.', price: 19500 }] },
+        { id: 'porsche-gt3-rs-2023', make: 'Porsche', model: '911 GT3 RS (992)', year: 2023, bodyType: 'Track Coupe', engine: '4.0L Naturally Aspirated Flat-6', horsepower: 518, zeroToHundred: '3.2 s', topSpeed: '296 km/h', basePrice: 365000, tagline: 'DRS swan-neck wing and nine-thousand-rpm surgical precision.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Porsche_911_GT3_RS_%28992%29_IMG_6662.jpg/960px-Porsche_911_GT3_RS_%28992%29_IMG_6662.jpg', colours: [{ name: 'Ice Grey Metallic', hex: '#bfc4cb' }, { name: 'Arctic Grey', hex: '#6f757d' }, { name: 'Black', hex: '#18191c' }, { name: 'Oak Green Metallic PTS', hex: '#233b2c' }], modifications: [{ id: 'weissach-992', name: 'Weissach Package', description: 'Exposed carbon roof, hood, wing, and carbon anti-roll bars.', price: 38500 }, { id: 'pccb-992', name: 'Porsche Ceramic Composite Brakes', description: '410 mm front rotors with black gloss calipers.', price: 11200 }, { id: 'forged-mag-992', name: 'Forged Lightweight Magnesium Wheels', description: 'Finished in Satin Neodyme or Dark Silver.', price: 17500 }] },
+        { id: 'ferrari-296-gtb-2023', make: 'Ferrari', model: '296 GTB', year: 2023, bodyType: 'Mid-Engine Coupe', engine: '3.0L 120° Twin-Turbo V6 Hybrid', horsepower: 819, zeroToHundred: '2.9 s', topSpeed: '330 km/h', basePrice: 365000, tagline: 'Short-wheelbase agility driven by a piccolo V12 acoustic signature.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Ferrari_296_GTB_IMG_5524.jpg/960px-Ferrari_296_GTB_IMG_5524.jpg', colours: [{ name: 'Rosso Imola', hex: '#8f1b1d' }, { name: 'Grigio Canna di Fucile', hex: '#484c53' }, { name: 'Nero Daytona', hex: '#18191c' }, { name: 'Verde British', hex: '#1c3628' }], modifications: [{ id: 'af-296', name: 'Assetto Fiorano Package', description: 'Multimatic track dampers, Lexan rear screen, carbon trim.', price: 42000 }, { id: 'carbon-wheels-296', name: '20" Carbon Fibre Wheels', description: 'Weight-saving structural carbon rims.', price: 28000 }, { id: 'carbon-engine-296', name: 'Carbon Fibre Engine Covers', description: 'Satin-clear weave framing the 120° V6.', price: 11500 }] },
+        { id: 'lamborghini-urus-perf-2023', make: 'Lamborghini', model: 'Urus Performante', year: 2023, bodyType: 'SUV', engine: '4.0L Twin-Turbo V8', horsepower: 657, zeroToHundred: '3.3 s', topSpeed: '306 km/h', basePrice: 285000, tagline: 'Pikes Peak aggression tailored for four in absolute shadow.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Lamborghini_Urus_Performante_IMG_7663.jpg/960px-Lamborghini_Urus_Performante_IMG_7663.jpg', colours: [{ name: 'Nero Nemesis Matte', hex: '#1c1d20' }, { name: 'Grigio Nimbus', hex: '#888e96' }, { name: 'Verde Turbine', hex: '#384539' }, { name: 'Bianco Monocerus', hex: '#dbdcd7' }], modifications: [{ id: 'akrapovic-urus', name: 'Akrapovič Titanium Exhaust', description: 'Factory-fitted lightweight exhaust with carbon tips.', price: 11500 }, { id: 'carbon-roof-urus', name: 'Exposed Carbon Roof & Bonnet', description: 'Matte weave roof panel and vented carbon hood.', price: 18500 }, { id: 'pelope-23', name: '23" Pelope Forged Titanium-Bolt Wheels', description: 'Satin bronze or matte black with Pirelli Trofeo R.', price: 9400 }] },
+        { id: 'maserati-mc20-cielo-2023', make: 'Maserati', model: 'MC20 Cielo', year: 2023, bodyType: 'Roadster', engine: '3.0L Nettuno Twin-Turbo V6', horsepower: 621, zeroToHundred: '3.0 s', topSpeed: '320 km/h', basePrice: 295000, tagline: 'Butterfly doors and an electrochromic sky forged in Modena.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Maserati_MC20_Cielo_IMG_7408.jpg/960px-Maserati_MC20_Cielo_IMG_7408.jpg', colours: [{ name: 'Grigio Mistero', hex: '#4f545c' }, { name: 'Nero Enigma', hex: '#18191d' }, { name: 'Acquamarina Matte', hex: '#6c8791' }, { name: 'Bianco Audace', hex: '#d7d8d3' }], modifications: [{ id: 'fuoriserie-carbon', name: 'Fuoriserie Exterior Carbon Package', description: 'Splitter, side skirts, and rear diffuser in matte weave.', price: 28000 }, { id: 'sonus-mc20', name: 'Sonus Faber High-Premium Audio', description: '12-speaker Italian acoustic engineering.', price: 7200 }, { id: 'ccm-mc20', name: 'Carbon-Ceramic Braking System', description: 'Brembo 6-piston calipers in anodised bronze.', price: 13500 }] },
+        { id: 'mercedes-amg-one-2023', make: 'Mercedes-AMG', model: 'ONE', year: 2023, bodyType: 'Hypercar', engine: '1.6L F1 E-Turbo V6 + 4 Electric Motors', horsepower: 1049, zeroToHundred: '2.9 s', topSpeed: '352 km/h', basePrice: 3850000, tagline: 'A literal Formula 1 championship powertrain homologated for the street.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Mercedes-AMG_Project_One_IAA_2017_01.jpg/960px-Mercedes-AMG_Project_One_IAA_2017_01.jpg', colours: [{ name: 'High-Tech Silver & Star Livery', hex: '#9ea5ae' }, { name: 'Obsidian Carbon', hex: '#1a1b1f' }, { name: 'Graphite Magno', hex: '#4b5058' }, { name: 'Petronas Accent Black', hex: '#23282b' }], modifications: [{ id: 'star-livery', name: 'Hand-Airbrushed F1 Star Pattern', description: 'Motorsport-department painted rear fade.', price: 120000 }, { id: 'mag-aero-wheels', name: 'Forged Magnesium Aero-Blade Wheels', description: 'Carbon-fibre radial aero covers.', price: 68000 }, { id: 'motorsport-support', name: 'Affalterbach Track Concierge Kit', description: 'Pre-heater flight case and diagnostic telemetry.', price: 85000 }] },
+        { id: 'lamborghini-revuelto-2024', make: 'Lamborghini', model: 'Revuelto', year: 2024, bodyType: 'Mid-Engine Coupe', engine: '6.5L V12 + 3 Electric Motors', horsepower: 1001, zeroToHundred: '2.5 s', topSpeed: '350 km/h', basePrice: 645000, tagline: 'Exposed twelve-cylinder backbone fused with tri-motor precision.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Lamborghini_Revuelto_IMG_9247.jpg/960px-Lamborghini_Revuelto_IMG_9247.jpg', colours: [{ name: 'Nero Nemesis', hex: '#191a1d' }, { name: 'Grigio Acheso Matte', hex: '#4d5159' }, { name: 'Arancio Apodis', hex: '#cf5617' }, { name: 'Bianco Siderale', hex: '#dadbd6' }], modifications: [{ id: 'ad-personam-carbon', name: 'Upper & Lower Exterior Carbon Pack', description: 'Gloss carbon intakes, rocker covers, and diffuser.', price: 44000 }, { id: 'altanero-wheels', name: 'Altanero Shiny Black Forged Wheels', description: '21"/22" staggered set with titanium bolts.', price: 14500 }, { id: 'sonus-revuelto', name: 'Sonus Faber Bespoke Audio', description: 'Spatial acoustics calibrated for the carbon monofuselage.', price: 9800 }] },
+        { id: 'pagani-utopia-2024', make: 'Pagani', model: 'Utopia', year: 2024, bodyType: 'Hypercar', engine: '6.0L AMG Twin-Turbo V12', horsepower: 852, zeroToHundred: '2.8 s', topSpeed: '350 km/h', basePrice: 3400000, tagline: 'Seven-speed gated manual purity in an era of silence.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Pagani_Utopia_at_the_2023_Geneva_International_Motor_Show_Qatar.jpg/960px-Pagani_Utopia_at_the_2023_Geneva_International_Motor_Show_Qatar.jpg', colours: [{ name: 'Grigio Rinascimento', hex: '#948e84' }, { name: 'Exposed Carbonio', hex: '#232428' }, { name: 'Blu Tricolore', hex: '#1f365c' }, { name: 'Bronzo Aymara', hex: '#75644d' }], modifications: [{ id: 'gated-manual', name: 'Xtrac 7-Speed Exposed-Gate Manual', description: 'Milled billet linkage with bespoke shift knob.', price: 110000 }, { id: 'full-carbon-utopia', name: 'Exposed Carbo-Titanium Bodywork', description: 'Hand-matched symmetrical weave across every panel.', price: 320000 }, { id: 'turbine-wheels', name: 'Forged Aero-Extractor Turbine Wheels', description: 'Carbon-blade cooling rims in satin gold or silver.', price: 52000 }] },
+        { id: 'koenigsegg-jesko-absolut-2024', make: 'Koenigsegg', model: 'Jesko Absolut', year: 2024, bodyType: 'Hypercar', engine: '5.0L Twin-Turbo V8 (E85)', horsepower: 1600, zeroToHundred: '2.5 s', topSpeed: '500+ km/h (est.)', basePrice: 4100000, tagline: 'Twin fighter-jet fins engineered to erase the horizon.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Koenigsegg_Jesko_Absolut_IMG_001.jpg/960px-Koenigsegg_Jesko_Absolut_IMG_001.jpg', colours: [{ name: 'Graphite Grey', hex: '#4d525a' }, { name: 'Koenigsegg Naked Carbon', hex: '#202125' }, { name: 'Crystal White', hex: '#deded9' }, { name: 'Tang Orange', hex: '#cf5a19' }], modifications: [{ id: 'knc-finish', name: 'Koenigsegg Naked Carbon (KNC) Finish', description: 'Bare polished structural carbon with zero lacquer.', price: 440000 }, { id: 'autoskin', name: 'Autoskin Electro-Hydraulic Closure', description: 'Soft-touch automated doors and clamshells.', price: 65000 }, { id: 'g-force-luggage', name: 'Bespoke Carbon Cabin Luggage', description: 'Matched to interior Alcantara and contrast stitch.', price: 38000 }] },
+        { id: 'mercedes-g63-2024', make: 'Mercedes-AMG', model: 'G 63', year: 2024, bodyType: 'SUV', engine: '4.0L Twin-Turbo V8 Mild-Hybrid', horsepower: 577, zeroToHundred: '4.3 s', topSpeed: '240 km/h', basePrice: 215000, tagline: 'Vault-door acoustics and hand-built Affalterbach authority.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Mercedes-AMG_G_63_%28W_463%29_IMG_4200.jpg/960px-Mercedes-AMG_G_63_%28W_463%29_IMG_4200.jpg', colours: [{ name: 'Night Black Magno', hex: '#1c1d20' }, { name: 'Monza Grey Magno', hex: '#575c64' }, { name: 'Dark Olive Magno', hex: '#384034' }, { name: 'Opalite White Bright', hex: '#d8d9d4' }], modifications: [{ id: 'active-ride', name: 'AMG Active Ride Control', description: 'Hydraulic roll stabilisation for razor-flat cornering.', price: 12500 }, { id: 'manufaktur-pack', name: 'MANUFAKTUR Dark Chrome & Carbon', description: 'Blackened trim, carbon spare cover, diamond Nappa.', price: 24000 }, { id: 'forged-22-g63', name: '22" AMG Cross-Spoke Forged Wheels', description: 'Matte black with machined rim flange.', price: 6800 }] },
+        { id: 'rolls-royce-cullinan-bb-2024', make: 'Rolls-Royce', model: 'Cullinan Black Badge', year: 2024, bodyType: 'SUV', engine: '6.75L Twin-Turbo V12', horsepower: 591, zeroToHundred: '4.9 s', topSpeed: '250 km/h', basePrice: 495000, tagline: 'Darkened chrome, starlight silence, effortless twelve-cylinder glide.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Rolls-Royce_Cullinan_Black_Badge_IMG_5522.jpg/960px-Rolls-Royce_Cullinan_Black_Badge_IMG_5522.jpg', colours: [{ name: 'Black Diamond', hex: '#17181b' }, { name: 'Gunmetal', hex: '#484d54' }, { name: 'Dark Emerald', hex: '#193026' }, { name: 'Tempest Grey', hex: '#636870' }], modifications: [{ id: 'shooting-star', name: 'Shooting Starlight Headliner', description: '1,344 hand-placed fibre-optic stars with random arcs.', price: 18500 }, { id: 'viewing-suite', name: 'Rear Tailgate Viewing Suite', description: 'Deployable leather cocktail chairs and table.', price: 26000 }, { id: 'technical-carbon', name: 'Black Badge Technical Carbon Fascia', description: 'Six coats of hand-polished architectural weave.', price: 16500 }] },
+        { id: 'bentley-continental-gt-2024', make: 'Bentley', model: 'Continental GT Speed', year: 2024, bodyType: 'Front-Engine GT', engine: '4.0L Twin-Turbo V8 Ultra Performance Hybrid', horsepower: 771, zeroToHundred: '3.2 s', topSpeed: '335 km/h', basePrice: 325000, tagline: 'Crewe’s velvet fist—crossing continents before dawn breaks.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Bentley_Continental_GT_Speed_IMG_5420.jpg/960px-Bentley_Continental_GT_Speed_IMG_5420.jpg', colours: [{ name: 'Anthracite Satin', hex: '#3d4147' }, { name: 'Onyx', hex: '#18191c' }, { name: 'Tourmaline Green', hex: '#1e3a30' }, { name: 'Silver Tempest', hex: '#949aa3' }], modifications: [{ id: 'rotating-display', name: 'Bentley Rotating Display', description: 'Three-sided veneer, chronograph dials, and touchscreen.', price: 9800 }, { id: 'naim-audio', name: 'Naim for Bentley 2,200W Audio', description: '18-speaker active-bass acoustic sanctuary.', price: 11200 }, { id: 'blackline-carbon', name: 'Mulliner Blackline & Carbon Styling', description: 'Darkened brightware and gloss carbon aero kit.', price: 22500 }] },
+        { id: 'lotus-evija-2024', make: 'Lotus', model: 'Evija', year: 2024, bodyType: 'Hypercar', engine: 'Quad-Motor All-Electric', horsepower: 2011, zeroToHundred: '2.8 s', topSpeed: '350 km/h', basePrice: 2350000, tagline: 'Carved by porosity—two thousand silent horses sculpted in Hethel.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Lotus_Evija_Goodwood_2021.jpg/960px-Lotus_Evija_Goodwood_2021.jpg', colours: [{ name: 'Carbon Black & Gold', hex: '#1a1b1f' }, { name: 'Solaris Yellow', hex: '#cfa01e' }, { name: 'Atomic Red', hex: '#991e1e' }, { name: 'Tungsten Grey', hex: '#5d626a' }], modifications: [{ id: 'type72-livery', name: 'Bespoke Black & Gold Heritage Livery', description: 'Hand-painted pinstripes echoing Hethel F1 history.', price: 95000 }, { id: 'mag-wheels-evija', name: 'Center-Lock Forged Magnesium Wheels', description: 'Ultra-lightweight track-spec aero rims.', price: 48000 }, { id: 'carbon-tub-expose', name: 'Exposed Gloss Carbon Venturi Tunnels', description: 'Illuminated rear airflow channels in visible weave.', price: 62000 }] },
+        { id: 'ferrari-f80-2025', make: 'Ferrari', model: 'F80', year: 2025, bodyType: 'Hypercar', engine: '3.0L Le Mans V6 + Tri-Motor Hybrid', horsepower: 1184, zeroToHundred: '2.15 s', topSpeed: '350 km/h', basePrice: 3950000, tagline: 'Le Mans 499P DNA distilled into 799 uncompromising chassis.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Ferrari_F80_at_Finali_Mondiali_2024.jpg/960px-Ferrari_F80_at_Finali_Mondiali_2024.jpg', colours: [{ name: 'Rosso Supercar', hex: '#a61c1a' }, { name: 'Nero Stellato', hex: '#18191d' }, { name: 'Grigio Coburn', hex: '#545961' }, { name: 'Argento Nurburgring', hex: '#9fa6b0' }], modifications: [{ id: 'exposed-carbon-f80', name: 'Tailor Made Full Exposed Carbon Body', description: 'Clear-coated structural carbon bodywork.', price: 320000 }, { id: 'active-susp-cal', name: 'Track-Spec Active Suspension Calibration', description: 'Multimatic 48V spool-valve track mapping.', price: 65000 }, { id: 'titanium-bolts-f80', name: 'Carbon Wheels with Titanium Studs', description: 'Co-developed hollow-spoke carbon rims.', price: 48000 }] },
+        { id: 'aston-vanquish-2025', make: 'Aston Martin', model: 'Vanquish', year: 2025, bodyType: 'Front-Engine GT', engine: '5.2L Twin-Turbo V12', horsepower: 824, zeroToHundred: '3.3 s', topSpeed: '345 km/h', basePrice: 445000, tagline: 'Kamm-tail elegance concealing Gaydon’s mightiest V12.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Aston_Martin_Vanquish_2025.jpg/960px-Aston_Martin_Vanquish_2025.jpg', colours: [{ name: 'Satin Xenon Grey', hex: '#494e56' }, { name: 'Jet Black', hex: '#18191c' }, { name: 'Minotaur Green', hex: '#1e382b' }, { name: 'Aluminite Silver', hex: '#a1a7b0' }], modifications: [{ id: 'titanium-vanquish', name: 'Quad Titanium Exhaust System', description: '10.5 kg lighter with richer V12 harmonics.', price: 16500 }, { id: 'carbon-shield', name: 'Exposed Carbon Kamm-Tail Shield', description: 'Signature rear fascia in gloss 2x2 twill carbon.', price: 14000 }, { id: 'bowers-wilkins', name: 'Bowers & Wilkins 1,170W Surround', description: '15-speaker double-dome aluminium tweeter system.', price: 11500 }] },
+        { id: 'bugatti-tourbillon-2026', make: 'Bugatti', model: 'Tourbillon', year: 2026, bodyType: 'Hypercar', engine: '8.3L Cosworth NA V16 + Tri-Motor Hybrid', horsepower: 1775, zeroToHundred: '2.0 s', topSpeed: '445 km/h', basePrice: 4600000, tagline: 'Swiss mechanical gauges and a naturally aspirated 9,000 rpm V16.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Bugatti_Tourbillon_front_view.jpg/960px-Bugatti_Tourbillon_front_view.jpg', colours: [{ name: 'Nocturne & Exposed Carbon', hex: '#23252a' }, { name: 'Aerolithe Blue', hex: '#2c4a63' }, { name: 'Argent Metallic', hex: '#9ea5ae' }, { name: 'Nero Matte', hex: '#17181b' }], modifications: [{ id: 'equipe-pur-sang', name: 'Équipe Pur Sang Aerodynamic Pack', description: 'Eight-exit exhaust, split rear wing, bespoke diffuser.', price: 240000 }, { id: 'skeleton-dial', name: 'Bespoke Titanium Skeleton Instrument Cluster', description: '600-component Swiss horological gauge assembly.', price: 165000 }, { id: 'sur-mesure-t', name: 'Molsheim Sur Mesure Tinted Carbon', description: 'Custom-pigmented visible carbon monocoque panels.', price: 360000 }] }
+      ];
+
+      function adjustHex(hex, percent) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+        const amt = Math.round(2.55 * percent);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amt));
+        const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amt));
+        return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+      }
+
+      function renderWheels(x1, x2, r) {
+        const y = 192;
+        const inner = Math.round(r * 0.62);
+        const hub = Math.round(r * 0.22);
+        return [x1, x2].map(cx => `
+          <g>
+            <circle cx="${cx}" cy="${y}" r="${r + 4}" fill="#08080a"/>
+            <circle cx="${cx}" cy="${y}" r="${r}" fill="#141518" stroke="#2c2e35" stroke-width="2"/>
+            <circle cx="${cx}" cy="${y}" r="${inner}" fill="#1d1f24" stroke="#6d727c" stroke-width="1.4"/>
+            <line x1="${cx - inner}" y1="${y}" x2="${cx + inner}" y2="${y}" stroke="#525660" stroke-width="1.4"/>
+            <line x1="${cx}" y1="${y - inner}" x2="${cx}" y2="${y + inner}" stroke="#525660" stroke-width="1.4"/>
+            <line x1="${cx - inner * 0.7}" y1="${y - inner * 0.7}" x2="${cx + inner * 0.7}" y2="${y + inner * 0.7}" stroke="#525660" stroke-width="1.2"/>
+            <line x1="${cx - inner * 0.7}" y1="${y + inner * 0.7}" x2="${cx + inner * 0.7}" y2="${y - inner * 0.7}" stroke="#525660" stroke-width="1.2"/>
+            <path d="M${cx + inner * 0.45} ${y - inner * 0.55} A${inner * 0.7} ${inner * 0.7} 0 0 1 ${cx + inner * 0.65} ${y + inner * 0.2}" fill="none" stroke="#b89b6a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="${cx}" cy="${y}" r="${hub}" fill="#0c0c0e" stroke="#b89b6a" stroke-width="1"/>
+          </g>
+        `).join('');
+      }
+
+      function buildSilhouetteSVG(bodyType, hex, label = '') {
+        const base = hex || '#525760';
+        const hi = adjustHex(base, 26);
+        const lo = adjustHex(base, -28);
+        const uid = 'g' + Math.random().toString(36).slice(2, 9);
+        const shapes = {
+          'Mid-Engine Coupe': `<path d="M58 186 L68 158 C92 142 152 132 208 124 L276 92 C328 84 398 86 446 106 L544 134 C570 140 584 152 586 172 L582 192 L534 196 L112 196 L60 192 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.2"/><path d="M222 124 L286 98 C332 92 384 95 416 112 L386 126 Z" fill="#0d0e11" stroke="#3a3d45" stroke-width="1"/><path d="M398 134 L452 126 L444 154 L392 156 Z" fill="#0a0a0c" opacity="0.78"/><path d="M74 166 L194 148 M458 136 L572 150" stroke="${hi}" stroke-opacity="0.35" stroke-width="1.2"/>${renderWheels(156, 488, 34)}`,
+          'Front-Engine GT': `<path d="M46 184 L54 154 C76 138 148 128 242 124 L298 92 C354 84 426 88 476 112 L556 134 C578 142 588 156 588 176 L580 192 L526 195 L108 195 L48 190 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.2"/><path d="M262 124 L310 98 C360 92 416 96 458 116 L418 127 Z" fill="#0d0e11" stroke="#3a3d45" stroke-width="1"/><path d="M204 146 L236 144 L228 164 L198 164 Z" fill="#0a0a0c" opacity="0.72"/><path d="M62 156 C130 144 210 138 260 138 M440 132 L572 146" stroke="${hi}" stroke-opacity="0.35" stroke-width="1.2"/>${renderWheels(144, 492, 34)}`,
+          'Roadster': `<path d="M54 186 L62 156 C90 140 162 132 232 128 L272 96 L282 98 L256 132 L386 132 L408 112 C422 110 436 114 446 126 L552 138 C574 144 586 156 586 176 L578 192 L528 196 L110 196 L56 192 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.2"/><path d="M238 128 L273 98 L280 100 L254 130 Z" fill="#181b20" stroke="#7a828f" stroke-width="1.2"/><path d="M366 132 C372 116 388 114 398 128 M396 132 C402 116 418 114 428 128" fill="none" stroke="#8b929e" stroke-width="2.2"/><path d="M72 162 L244 144 L444 144 L570 152" stroke="${hi}" stroke-opacity="0.38" stroke-width="1.2"/>${renderWheels(152, 488, 34)}`,
+          'SUV': `<path d="M64 176 L68 126 C72 114 84 110 106 108 L196 104 L224 62 L516 62 C536 62 552 74 560 98 L568 126 L576 176 L568 186 L526 188 L116 188 L66 184 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.2"/><path d="M234 72 L338 72 L338 110 L214 110 Z" fill="#0d0e11" stroke="#3a3d45" stroke-width="1"/><path d="M350 72 L450 72 L450 110 L350 110 Z" fill="#0d0e11" stroke="#3a3d45" stroke-width="1"/><path d="M462 72 L522 72 L542 110 L462 110 Z" fill="#0d0e11" stroke="#3a3d45" stroke-width="1"/><line x1="78" y1="128" x2="558" y2="128" stroke="${hi}" stroke-opacity="0.35" stroke-width="1.4"/>${renderWheels(158, 482, 40)}`,
+          'Hypercar': `<path d="M518 128 L536 86 L584 82 L586 92 L548 96 L538 134 Z" fill="#18191d" stroke="${hi}" stroke-opacity="0.55" stroke-width="1.1"/><path d="M42 190 L52 164 C84 144 148 130 212 122 L272 86 C322 78 386 82 434 106 L532 132 L578 144 L584 176 L592 192 L532 198 L104 198 L36 196 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.5" stroke-width="1.2"/><path d="M224 122 L280 92 C328 86 376 90 408 110 L376 125 Z" fill="#0c0d10" stroke="#454a54" stroke-width="1"/><path d="M314 82 L346 76 L354 84 L318 86 Z" fill="#18191d" stroke="${hi}" stroke-opacity="0.4" stroke-width="1"/><path d="M352 138 L458 124 L448 164 L344 166 Z" fill="#09090b" opacity="0.82"/><path d="M34 196 L96 192 M542 196 L596 188" stroke="#b89b6a" stroke-opacity="0.65" stroke-width="2"/>${renderWheels(152, 494, 34)}`,
+          'Classic 90s Supercar': `<path d="M518 134 L528 96 L578 96 L582 142 L566 142 L564 108 L538 108 L532 136 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.5" stroke-width="1.2"/><path d="M48 188 L56 164 L196 130 L272 96 L388 96 L448 124 L578 136 L582 178 L572 192 L526 196 L108 196 L48 192 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.2"/><path d="M214 128 L278 102 L374 102 L364 128 Z" fill="#0d0e11" stroke="#3f434c" stroke-width="1"/><path d="M396 134 L446 134 L438 152 L390 152 Z" fill="#09090b" opacity="0.78"/><line x1="62" y1="162" x2="574" y2="152" stroke="${hi}" stroke-opacity="0.32" stroke-width="1.2"/>${renderWheels(154, 486, 33)}`,
+          'Track Coupe': `<path d="M516 126 L532 82 L582 80 L584 90 L544 92 L534 130 Z" fill="#17181c" stroke="${hi}" stroke-opacity="0.5" stroke-width="1.1"/><path d="M54 186 L62 154 C84 136 146 128 214 122 L276 86 C332 76 404 82 468 114 L550 132 C572 138 584 152 584 174 L576 192 L526 196 L110 196 L54 192 Z" fill="url(#${uid}-body)" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.2"/><path d="M228 122 L284 92 C336 84 394 90 440 116 L396 125 Z" fill="#0d0e11" stroke="#3f434c" stroke-width="1"/><path d="M142 134 L168 130 M148 140 L174 136" stroke="#0a0a0c" stroke-width="2.4" stroke-linecap="round"/><path d="M402 142 L444 136 L438 160 L398 160 Z" fill="#09090b" opacity="0.78"/>${renderWheels(154, 486, 35)}`
+        };
+        const bodyMarkup = shapes[bodyType] || shapes['Mid-Engine Coupe'];
+        return `<svg class="car-svg" viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(label || bodyType + ' studio silhouette')}"><defs><radialGradient id="${uid}-bg" cx="50%" cy="46%" r="62%"><stop offset="0%" stop-color="#1e1f24"/><stop offset="65%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></radialGradient><linearGradient id="${uid}-body" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${hi}"/><stop offset="48%" stop-color="${base}"/><stop offset="100%" stop-color="${lo}"/></linearGradient><radialGradient id="${uid}-shadow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.88"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="640" height="260" fill="url(#${uid}-bg)"/><line x1="28" y1="204" x2="612" y2="204" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><ellipse cx="320" cy="204" rx="268" ry="15" fill="url(#${uid}-shadow)"/>${bodyMarkup}<text x="32" y="34" fill="rgba(255,255,255,0.22)" font-family="Syncopate, sans-serif" font-size="9" letter-spacing="3">${escapeHtml(bodyType.toUpperCase())}</text></svg>`;
+      }
+
+      const state = { search: '', make: 'all', era: 'all', bodyType: 'all', price: 'all', sort: 'featured', garage: new Set(), compare: [], failedImages: new Set(), activeCarId: null, activeColourIndex: 0, activeMods: new Set(), displayedPrice: 0, priceAnimFrame: null, lastFocused: null };
+      const currencyFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const formatUSD = (val) => currencyFmt.format(Math.round(val));
+      const escapeHtml = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const getCarById = (id) => CATALOGUE.find(c => c.id === id);
+
+      const ICONS = {
+        heart: (filled) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+        compare: () => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+        arrowRight: () => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+        closeSm: () => `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+      };
+
+      const els = {
+        catalogueGrid: document.getElementById('catalogueGrid'), searchInput: document.getElementById('searchInput'), makeFilter: document.getElementById('makeFilter'), eraFilter: document.getElementById('eraFilter'), bodyFilter: document.getElementById('bodyFilter'), priceFilter: document.getElementById('priceFilter'), sortSelect: document.getElementById('sortSelect'), resultCount: document.getElementById('resultCount'), resetFiltersBtn: document.getElementById('resetFiltersBtn'), navCompareBtn: document.getElementById('navCompareBtn'), navCompareBadge: document.getElementById('navCompareBadge'), navGarageBtn: document.getElementById('navGarageBtn'), navGarageBadge: document.getElementById('navGarageBadge'), mobileMenuBtn: document.getElementById('mobileMenuBtn'), siteNav: document.getElementById('siteNav'), compareTray: document.getElementById('compareTray'), compareTrayItems: document.getElementById('compareTrayItems'), clearCompareBtn: document.getElementById('clearCompareBtn'), openCompareModalBtn: document.getElementById('openCompareModalBtn'), detailModal: document.getElementById('detailModal'), detailModalBody: document.getElementById('detailModalBody'), detailModalTopTitle: document.getElementById('detailModalTopTitle'), compareModal: document.getElementById('compareModal'), compareModalBody: document.getElementById('compareModalBody'), garageDrawer: document.getElementById('garageDrawer'), garageDrawerBody: document.getElementById('garageDrawerBody'), contactForm: document.getElementById('contactForm'), configBanner: document.getElementById('configBanner'), configBannerBody: document.getElementById('configBannerBody'), configPayload: document.getElementById('configPayload'), clearConfigBtn: document.getElementById('clearConfigBtn'), formConfirmation: document.getElementById('formConfirmation')
+      };
+
+      function populateFilters() {
+        [...new Set(CATALOGUE.map(c => c.make))].sort().forEach(make => { const o = document.createElement('option'); o.value = make; o.textContent = make; els.makeFilter.appendChild(o); });
+        [...new Set(CATALOGUE.map(c => c.bodyType))].sort().forEach(body => { const o = document.createElement('option'); o.value = body; o.textContent = body; els.bodyFilter.appendChild(o); });
+      }
+
+      function getFilteredCars() {
+        const q = state.search.trim().toLowerCase();
+        let list = CATALOGUE.filter(car => {
+          if (state.make !== 'all' && car.make !== state.make) return false;
+          if (state.bodyType !== 'all' && car.bodyType !== state.bodyType) return false;
+          if (state.era !== 'all') {
+            if (state.era === '1990s' && (car.year < 1990 || car.year > 1999)) return false;
+            if (state.era === '2000s' && (car.year < 2000 || car.year > 2009)) return false;
+            if (state.era === '2010s' && (car.year < 2010 || car.year > 2019)) return false;
+            if (state.era === '2020s' && car.year < 2020) return false;
+          }
+          if (state.price !== 'all') {
+            if (state.price === 'under500k' && car.basePrice >= 500000) return false;
+            if (state.price === '500k-1.5m' && (car.basePrice < 500000 || car.basePrice > 1500000)) return false;
+            if (state.price === '1.5m-4m' && (car.basePrice < 1500000 || car.basePrice > 4000000)) return false;
+            if (state.price === 'over4m' && car.basePrice <= 4000000) return false;
+          }
+          if (q && !`${car.make} ${car.model} ${car.year} ${car.engine} ${car.bodyType} ${car.tagline}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        switch (state.sort) {
+          case 'price-desc': list.sort((a, b) => b.basePrice - a.basePrice); break;
+          case 'price-asc': list.sort((a, b) => a.basePrice - b.basePrice); break;
+          case 'year-desc': list.sort((a, b) => b.year - a.year); break;
+          case 'year-asc': list.sort((a, b) => a.year - b.year); break;
+          case 'hp-desc': list.sort((a, b) => b.horsepower - a.horsepower); break;
+        }
+        return list;
+      }
+
+      const renderMediaMarkup = (car, colourHex) => state.failedImages.has(car.id) ? buildSilhouetteSVG(car.bodyType, colourHex || car.colours[0].hex, `${car.year} ${car.make} ${car.model}`) : `<img src="${escapeHtml(car.image)}" alt="${escapeHtml(`${car.year} ${car.make} ${car.model}`)}" loading="lazy" decoding="async" data-car-img="${car.id}" />`;
+
+      function renderCatalogue() {
+        const cars = getFilteredCars();
+        els.resultCount.innerHTML = `Showing <strong>${cars.length}</strong> of ${CATALOGUE.length} vehicles`;
+        if (!cars.length) {
+          els.catalogueGrid.innerHTML = `<div class="empty-state"><h3>No Matching Chassis</h3><p>Refine your search or clear active filters to view the full QONTOLODON vault.</p><button type="button" class="btn-secondary" id="emptyResetBtn">Restore Full Collection</button></div>`;
+          document.getElementById('emptyResetBtn').addEventListener('click', resetFilters);
+          return;
+        }
+        els.catalogueGrid.innerHTML = cars.map(car => {
+          const isFeatured = car.bodyType === 'Hypercar', inGarage = state.garage.has(car.id), inCompare = state.compare.includes(car.id), isFallback = state.failedImages.has(car.id);
+          return `<article class="car-card ${isFeatured ? 'car-card--featured' : ''}" data-card-id="${car.id}"><div class="card-media ${isFallback ? '' : 'is-loading'}" data-open-detail="${car.id}"><div class="card-badges"><span class="pill ${isFeatured ? 'pill--accent' : ''}">${escapeHtml(car.bodyType)}</span></div><div class="card-quick-actions"><button type="button" class="icon-btn ${inCompare ? 'is-active' : ''}" data-toggle-compare="${car.id}" aria-label="${inCompare ? 'Remove from comparison' : 'Add to comparison'}" aria-pressed="${inCompare}" title="Compare">${ICONS.compare()}</button><button type="button" class="icon-btn ${inGarage ? 'is-active' : ''}" data-toggle-garage="${car.id}" aria-label="${inGarage ? 'Remove from Garage' : 'Save to Garage'}" aria-pressed="${inGarage}" title="Save to Garage">${ICONS.heart(inGarage)}</button></div>${renderMediaMarkup(car, car.colours[0].hex)}</div><div class="card-body"><div><div class="card-top-row"><span class="card-make">${escapeHtml(car.make)}</span><span class="card-year">${car.year}</span></div><button type="button" class="card-title-btn" data-open-detail="${car.id}">${escapeHtml(car.model)}</button><p class="card-tagline">${escapeHtml(car.tagline)}</p><div class="card-specs-mini"><span><strong>${car.horsepower}</strong> HP</span><span><strong>${escapeHtml(car.zeroToHundred)}</strong> 0–100</span><span><strong>${escapeHtml(car.topSpeed)}</strong></span></div></div><div class="card-footer"><div class="price-block"><span class="price-label">From (Indicative)</span><span class="price-value">${formatUSD(car.basePrice)}</span></div><button type="button" class="card-inspect-btn" data-open-detail="${car.id}">Configure ${ICONS.arrowRight()}</button></div></div></article>`;
+        }).join('');
+        attachImageHandlers(els.catalogueGrid);
+      }
+
+      function attachImageHandlers(root) {
+        root.querySelectorAll('img[data-car-img]').forEach(img => {
+          const carId = img.dataset.carImg, wrap = img.closest('.card-media, .detail-stage, .compare-thumb, .garage-thumb');
+          const handleLoad = () => wrap && wrap.classList.remove('is-loading');
+          const handleError = () => {
+            state.failedImages.add(carId);
+            if (wrap) wrap.classList.remove('is-loading');
+            const car = getCarById(carId);
+            if (!car) return;
+            const hex = (state.activeCarId === carId && img.closest('.detail-stage')) ? car.colours[state.activeColourIndex].hex : car.colours[0].hex;
+            const holder = document.createElement('div');
+            holder.innerHTML = buildSilhouetteSVG(car.bodyType, hex, `${car.year} ${car.make} ${car.model}`);
+            img.replaceWith(holder.firstElementChild);
+          };
+          if (img.complete) { img.naturalWidth > 0 ? handleLoad() : handleError(); }
+          else { img.addEventListener('load', handleLoad, { once: true }); img.addEventListener('error', handleError, { once: true }); }
+        });
+      }
+
+      function resetFilters() {
+        state.search = ''; state.make = 'all'; state.era = 'all'; state.bodyType = 'all'; state.price = 'all'; state.sort = 'featured';
+        els.searchInput.value = ''; els.makeFilter.value = 'all'; els.eraFilter.value = 'all'; els.bodyFilter.value = 'all'; els.priceFilter.value = 'all'; els.sortSelect.value = 'featured';
+        renderCatalogue();
+      }
+
+      function updateBadgesAndTray() {
+        const gCount = state.garage.size;
+        els.navGarageBadge.textContent = gCount; els.navGarageBadge.classList.toggle('has-items', gCount > 0);
+        const cCount = state.compare.length;
+        els.navCompareBadge.textContent = cCount; els.navCompareBadge.classList.toggle('has-items', cCount > 0);
+        if (cCount > 0) {
+          els.compareTray.classList.add('is-visible');
+          els.compareTrayItems.innerHTML = state.compare.map(id => { const c = getCarById(id); return `<span class="compare-chip">${escapeHtml(c.make)} ${escapeHtml(c.model)}<button type="button" data-remove-compare="${c.id}" aria-label="Remove ${escapeHtml(c.model)}">${ICONS.closeSm()}</button></span>`; }).join('') + (cCount < 3 ? `<span style="font-size:0.72rem;color:var(--text-muted);">${3 - cCount} slot${3 - cCount > 1 ? 's' : ''} remaining</span>` : '');
+        } else { els.compareTray.classList.remove('is-visible'); }
+      }
+
+      function toggleGarage(carId) {
+        state.garage.has(carId) ? state.garage.delete(carId) : state.garage.add(carId);
+        updateBadgesAndTray(); renderCatalogue();
+        if (!els.garageDrawer.hidden) renderGarageDrawer();
+        if (state.activeCarId === carId && !els.detailModal.hidden) updateDetailActionButtons();
+      }
+
+      function toggleCompare(carId) {
+        const idx = state.compare.indexOf(carId);
+        if (idx > -1) state.compare.splice(idx, 1);
+        else { if (state.compare.length >= 3) state.compare.shift(); state.compare.push(carId); }
+        updateBadgesAndTray(); renderCatalogue();
+        if (!els.compareModal.hidden) renderCompareModal();
+        if (state.activeCarId === carId && !els.detailModal.hidden) updateDetailActionButtons();
+      }
+
+      function openDetailModal(carId) {
+        const car = getCarById(carId); if (!car) return;
+        state.activeCarId = carId; state.activeColourIndex = 0; state.activeMods = new Set(); state.displayedPrice = car.basePrice;
+        els.detailModalTopTitle.textContent = `${car.make} — ${car.year} Specification`;
+        const sel = car.colours[0], inG = state.garage.has(car.id), inC = state.compare.includes(car.id);
+        els.detailModalBody.innerHTML = `<div class="detail-visual-col"><div class="detail-stage" id="detailStage">${renderMediaMarkup(car, sel.hex)}<div class="stage-tint-overlay" id="stageTintOverlay"></div><div class="stage-caption"><span class="stage-colour-pill"><span class="stage-colour-dot" id="stageColourDot" style="background:${sel.hex}"></span><span id="stageColourName">${escapeHtml(sel.name)}</span></span><span class="pill">${escapeHtml(car.bodyType)}</span></div></div><div class="specs-grid"><div class="spec-box"><div class="spec-box-label">Powertrain</div><div class="spec-box-val">${escapeHtml(car.engine)}</div></div><div class="spec-box"><div class="spec-box-label">Output</div><div class="spec-box-val">${car.horsepower} HP</div></div><div class="spec-box"><div class="spec-box-label">0 – 100 km/h</div><div class="spec-box-val">${escapeHtml(car.zeroToHundred)}</div></div><div class="spec-box"><div class="spec-box-label">Top Speed</div><div class="spec-box-val">${escapeHtml(car.topSpeed)}</div></div><div class="spec-box"><div class="spec-box-label">Model Year</div><div class="spec-box-val">${car.year}</div></div><div class="spec-box"><div class="spec-box-label">Base Allocation</div><div class="spec-box-val">${formatUSD(car.basePrice)}</div></div></div></div><div class="detail-config-col"><div><div class="detail-header-meta"><span class="detail-make">${escapeHtml(car.make)}</span><span class="card-year">${car.year}</span></div><h2 class="detail-title" id="detailModalHeading">${escapeHtml(car.model)}</h2><p class="detail-tagline">${escapeHtml(car.tagline)}</p></div><div><div class="config-group-title"><span>Exterior Finish</span><strong id="selectedColourLabel">${escapeHtml(sel.name)}</strong></div><div class="swatches" role="radiogroup" aria-label="Select exterior finish">${car.colours.map((c, i) => `<button type="button" class="swatch-btn ${i === 0 ? 'is-selected' : ''}" data-colour-idx="${i}" role="radio" aria-checked="${i === 0}" aria-label="${escapeHtml(c.name)}" title="${escapeHtml(c.name)}"><span class="swatch-fill" style="background:${c.hex}"></span></button>`).join('')}</div></div><div><div class="config-group-title"><span>Bespoke Commissioning</span><span>Select Options</span></div><div class="mods-list">${car.modifications.map(m => `<label class="mod-item" data-mod-row="${m.id}"><input type="checkbox" data-mod-check="${m.id}" /><span class="mod-info"><span class="mod-name">${escapeHtml(m.name)}</span><span class="mod-desc">${escapeHtml(m.description)}</span></span><span class="mod-price">+${formatUSD(m.price)}</span></label>`).join('')}</div></div><div class="price-calculator"><div class="breakdown-list" id="priceBreakdown"></div><div class="breakdown-total"><span class="breakdown-total-label">Indicative Total (USD)</span><span class="breakdown-total-price" id="liveTotalPrice">${formatUSD(car.basePrice)}</span></div><div class="detail-actions"><button type="button" class="btn-primary" id="requestConfigBtn">Request This Configuration</button><button type="button" class="btn-secondary" id="detailGarageBtn" aria-pressed="${inG}">${ICONS.heart(inG)} <span>${inG ? 'In Garage' : 'Save'}</span></button><button type="button" class="btn-secondary" id="detailCompareBtn" aria-pressed="${inC}">${ICONS.compare()} <span>${inC ? 'Comparing' : 'Compare'}</span></button></div></div></div>`;
+        attachImageHandlers(els.detailModalBody); updatePriceCalculator(false); openModal(els.detailModal);
+      }
+
+      function updateDetailActionButtons() {
+        const carId = state.activeCarId; if (!carId) return;
+        const gBtn = document.getElementById('detailGarageBtn'), cBtn = document.getElementById('detailCompareBtn');
+        if (gBtn) { const inG = state.garage.has(carId); gBtn.setAttribute('aria-pressed', inG); gBtn.innerHTML = `${ICONS.heart(inG)} <span>${inG ? 'In Garage' : 'Save'}</span>`; }
+        if (cBtn) { const inC = state.compare.includes(carId); cBtn.setAttribute('aria-pressed', inC); cBtn.innerHTML = `${ICONS.compare()} <span>${inC ? 'Comparing' : 'Compare'}</span>`; }
+      }
+
+      function selectDetailColour(idx) {
+        const car = getCarById(state.activeCarId); if (!car || !car.colours[idx]) return;
+        state.activeColourIndex = idx; const col = car.colours[idx];
+        document.getElementById('selectedColourLabel').textContent = col.name;
+        document.getElementById('stageColourName').textContent = col.name;
+        document.getElementById('stageColourDot').style.background = col.hex;
+        els.detailModalBody.querySelectorAll('.swatch-btn').forEach(b => { const s = Number(b.dataset.colourIdx) === idx; b.classList.toggle('is-selected', s); b.setAttribute('aria-checked', s); });
+        const stage = document.getElementById('detailStage'), svg = stage.querySelector('.car-svg'), tint = document.getElementById('stageTintOverlay');
+        if (svg) { const h = document.createElement('div'); h.innerHTML = buildSilhouetteSVG(car.bodyType, col.hex, `${car.year} ${car.make} ${car.model} in ${col.name}`); svg.replaceWith(h.firstElementChild); tint.classList.remove('is-tinted'); }
+        else { if (idx === 0) tint.classList.remove('is-tinted'); else { tint.style.backgroundColor = col.hex; tint.classList.add('is-tinted'); } }
+      }
+
+      function updatePriceCalculator(animate = true) {
+        const car = getCarById(state.activeCarId); if (!car) return;
+        const chosenMods = car.modifications.filter(m => state.activeMods.has(m.id));
+        const target = car.basePrice + chosenMods.reduce((s, m) => s + m.price, 0);
+        document.getElementById('priceBreakdown').innerHTML = `<div class="breakdown-row"><span>Base Vehicle (${escapeHtml(car.model)})</span><span>${formatUSD(car.basePrice)}</span></div>` + chosenMods.map(m => `<div class="breakdown-row"><span>${escapeHtml(m.name)}</span><span>+${formatUSD(m.price)}</span></div>`).join('');
+        const priceEl = document.getElementById('liveTotalPrice');
+        if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { state.displayedPrice = target; priceEl.textContent = formatUSD(target); return; }
+        if (state.priceAnimFrame) cancelAnimationFrame(state.priceAnimFrame);
+        const start = state.displayedPrice, delta = target - start, dur = 380, t0 = performance.now();
+        function tick(now) {
+          const p = Math.min((now - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+          state.displayedPrice = start + delta * eased; priceEl.textContent = formatUSD(state.displayedPrice);
+          if (p < 1) state.priceAnimFrame = requestAnimationFrame(tick); else { state.displayedPrice = target; priceEl.textContent = formatUSD(target); }
+        }
+        state.priceAnimFrame = requestAnimationFrame(tick);
+      }
+
+      function requestCurrentConfiguration() {
+        const car = getCarById(state.activeCarId); if (!car) return;
+        const col = car.colours[state.activeColourIndex], mods = car.modifications.filter(m => state.activeMods.has(m.id));
+        const total = car.basePrice + mods.reduce((s, m) => s + m.price, 0);
+        const modsText = mods.length ? mods.map(m => m.name).join(', ') : 'Factory Standard Specification';
+        els.configBannerBody.innerHTML = `<strong>${car.year} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</strong><br/>Finish: ${escapeHtml(col.name)} &middot; Options: ${escapeHtml(modsText)}<br/>Indicative Configured Total: <strong>${formatUSD(total)} USD</strong>`;
+        els.configBanner.classList.add('is-visible');
+        els.configPayload.value = `${car.year} ${car.make} ${car.model} | ${col.name} | ${modsText} | ${formatUSD(total)}`;
+        document.getElementById('clientMessage').value = `I would like to request a private dossier for the ${car.year} ${car.make} ${car.model} finished in ${col.name} (${modsText}). Indicative configured total: ${formatUSD(total)} USD.`;
+        closeModal(els.detailModal); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('clientName').focus(), 450);
+      }
+
+      function renderCompareModal() {
+        if (!state.compare.length) { els.compareModalBody.innerHTML = `<div class="empty-state"><h3>No Vehicles Selected</h3><p>Select up to three vehicles from the collection to compare specifications side-by-side.</p><button type="button" class="btn-secondary" data-close-modal="compareModal">Return to Collection</button></div>`; return; }
+        const cars = state.compare.map(getCarById).filter(Boolean);
+        const rows = [
+          { label: 'Model Year', fn: c => c.year }, { label: 'Silhouette', fn: c => escapeHtml(c.bodyType) }, { label: 'Powertrain', fn: c => escapeHtml(c.engine) },
+          { label: 'Output', fn: c => `<strong>${c.horsepower} HP</strong>` }, { label: '0 – 100 km/h', fn: c => escapeHtml(c.zeroToHundred) }, { label: 'Top Speed', fn: c => escapeHtml(c.topSpeed) },
+          { label: 'Indicative Base', fn: c => `<strong>${formatUSD(c.basePrice)}</strong>` }, { label: 'Finishes', fn: c => c.colours.map(x => x.name).join(', ') }, { label: 'Character', fn: c => `<span style="color:var(--text-secondary)">${escapeHtml(c.tagline)}</span>` }
+        ];
+        els.compareModalBody.innerHTML = `<table class="compare-table"><thead><tr><th>Specification</th>${cars.map(c => `<td><div class="compare-car-head"><div class="compare-thumb">${renderMediaMarkup(c, c.colours[0].hex)}</div><div><div class="card-make">${escapeHtml(c.make)}</div><div class="compare-car-name">${escapeHtml(c.model)}</div></div><div style="display:flex;gap:0.75rem;align-items:center;"><button type="button" class="btn-text" data-compare-inspect="${c.id}">Configure</button><button type="button" class="btn-text" style="color:var(--text-muted);" data-remove-compare="${c.id}">Remove</button></div></div></td>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th>${r.label}</th>${cars.map(c => `<td>${r.fn(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        attachImageHandlers(els.compareModalBody);
+      }
+
+      function renderGarageDrawer() {
+        if (!state.garage.size) { els.garageDrawerBody.innerHTML = `<div class="empty-state" style="padding:3rem 1.25rem;"><h3>Your Garage Is Empty</h3><p>Bookmark vehicles from the collection to keep them within reach during your session.</p></div>`; return; }
+        els.garageDrawerBody.innerHTML = [...state.garage].map(getCarById).filter(Boolean).map(c => `<div class="garage-item"><div class="garage-thumb">${renderMediaMarkup(c, c.colours[0].hex)}</div><div><div class="card-make" style="font-size:0.64rem;">${escapeHtml(c.make)} &middot; ${c.year}</div><div class="garage-item-title">${escapeHtml(c.model)}</div><div class="garage-item-price">${formatUSD(c.basePrice)}</div><div class="garage-item-actions"><button type="button" class="btn-text" data-garage-inspect="${c.id}">Configure</button><button type="button" class="btn-text" style="color:var(--text-muted);" data-toggle-garage="${c.id}">Remove</button></div></div></div>`).join('');
+        attachImageHandlers(els.garageDrawerBody);
+      }
+
+      let activeOverlay = null;
+      const getFocusable = (c) => [...c.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+      function openModal(overlay) {
+        if (activeOverlay && activeOverlay !== overlay) closeModal(activeOverlay, false);
+        state.lastFocused = document.activeElement; activeOverlay = overlay; overlay.hidden = false; void overlay.offsetWidth;
+        overlay.classList.add('is-open'); document.body.classList.add('no-scroll');
+        const f = getFocusable(overlay); if (f.length) f[0].focus();
+      }
+      function closeModal(overlay, restore = true) {
+        if (!overlay) return; overlay.classList.remove('is-open'); document.body.classList.remove('no-scroll'); activeOverlay = null;
+        setTimeout(() => { if (!overlay.classList.contains('is-open')) overlay.hidden = true; }, 260);
+        if (restore && state.lastFocused && typeof state.lastFocused.focus === 'function') state.lastFocused.focus();
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!activeOverlay) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(activeOverlay); return; }
+        if (e.key === 'Tab') {
+          const f = getFocusable(activeOverlay); if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+
+      els.searchInput.addEventListener('input', e => { state.search = e.target.value; renderCatalogue(); });
+      els.makeFilter.addEventListener('change', e => { state.make = e.target.value; renderCatalogue(); });
+      els.eraFilter.addEventListener('change', e => { state.era = e.target.value; renderCatalogue(); });
+      els.bodyFilter.addEventListener('change', e => { state.bodyType = e.target.value; renderCatalogue(); });
+      els.priceFilter.addEventListener('change', e => { state.price = e.target.value; renderCatalogue(); });
+      els.sortSelect.addEventListener('change', e => { state.sort = e.target.value; renderCatalogue(); });
+      els.resetFiltersBtn.addEventListener('click', resetFilters);
+      els.mobileMenuBtn.addEventListener('click', () => { const open = els.siteNav.classList.toggle('is-open'); els.mobileMenuBtn.setAttribute('aria-expanded', open); });
+      els.siteNav.addEventListener('click', e => { if (e.target.closest('.nav-link')) { els.siteNav.classList.remove('is-open'); els.mobileMenuBtn.setAttribute('aria-expanded', 'false'); } });
+      els.navCompareBtn.addEventListener('click', () => { renderCompareModal(); openModal(els.compareModal); });
+      els.openCompareModalBtn.addEventListener('click', () => { renderCompareModal(); openModal(els.compareModal); });
+      els.clearCompareBtn.addEventListener('click', () => { state.compare = []; updateBadgesAndTray(); renderCatalogue(); });
+      els.navGarageBtn.addEventListener('click', () => { renderGarageDrawer(); openModal(els.garageDrawer); });
+
+      document.addEventListener('click', e => {
+        const cb = e.target.closest('[data-close-modal]'); if (cb) { closeModal(document.getElementById(cb.dataset.closeModal)); return; }
+        if (e.target === els.detailModal || e.target === els.compareModal || e.target === els.garageDrawer) { closeModal(e.target); return; }
+        const gb = e.target.closest('[data-toggle-garage]'); if (gb) { e.stopPropagation(); toggleGarage(gb.dataset.toggleGarage); return; }
+        const comp = e.target.closest('[data-toggle-compare]'); if (comp) { e.stopPropagation(); toggleCompare(comp.dataset.toggleCompare); return; }
+        const rem = e.target.closest('[data-remove-compare]'); if (rem) { toggleCompare(rem.dataset.removeCompare); return; }
+        const ci = e.target.closest('[data-compare-inspect]'); if (ci) { openDetailModal(ci.dataset.compareInspect); return; }
+        const gi = e.target.closest('[data-garage-inspect]'); if (gi) { openDetailModal(gi.dataset.garageInspect); return; }
+        const od = e.target.closest('[data-open-detail]'); if (od) { openDetailModal(od.dataset.openDetail); return; }
+        const sw = e.target.closest('.swatch-btn'); if (sw) { selectDetailColour(Number(sw.dataset.colourIdx)); return; }
+        if (e.target.closest('#requestConfigBtn')) { requestCurrentConfiguration(); return; }
+        if (e.target.closest('#detailGarageBtn')) { toggleGarage(state.activeCarId); return; }
+        if (e.target.closest('#detailCompareBtn')) { toggleCompare(state.activeCarId); return; }
+      });
+
+      els.detailModalBody.addEventListener('change', e => {
+        const chk = e.target.closest('[data-mod-check]'); if (!chk) return;
+        const row = chk.closest('.mod-item');
+        if (chk.checked) { state.activeMods.add(chk.dataset.modCheck); row.classList.add('is-checked'); }
+        else { state.activeMods.delete(chk.dataset.modCheck); row.classList.remove('is-checked'); }
+        updatePriceCalculator(true);
+      });
+
+      els.clearConfigBtn.addEventListener('click', () => { els.configBanner.classList.remove('is-visible'); els.configPayload.value = ''; });
+      els.contactForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('clientName'), email = document.getElementById('clientEmail'), message = document.getElementById('clientMessage');
+        const errName = document.getElementById('errorName'), errEmail = document.getElementById('errorEmail'), errMsg = document.getElementById('errorMessage');
+        errName.textContent = ''; errEmail.textContent = ''; errMsg.textContent = '';
+        let valid = true;
+        if (!name.value.trim()) { errName.textContent = 'Please provide your name.'; valid = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { errEmail.textContent = 'Please enter a valid email address.'; valid = false; }
+        if (message.value.trim().length < 10) { errMsg.textContent = 'Please include a brief note regarding your inquiry.'; valid = false; }
+        if (!valid) return;
+        const refCode = 'QNT-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+        const attached = els.configPayload.value ? ` regarding <strong>${escapeHtml(els.configPayload.value.split('|')[0].trim())}</strong>` : '';
+        els.formConfirmation.innerHTML = `Dossier request received for <strong>${escapeHtml(name.value.trim())}</strong>${attached}. A private concierge specialist will respond to ${escapeHtml(email.value.trim())} shortly.<small>Reference: ${refCode}</small>`;
+        els.formConfirmation.classList.add('is-visible');
+        els.contactForm.reset(); els.configBanner.classList.remove('is-visible'); els.configPayload.value = '';
+      });
+
+      populateFilters(); renderCatalogue(); updateBadgesAndTray();
+    })();
+  </script>
+</body>
+</html>
